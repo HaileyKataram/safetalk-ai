@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Guardian Panel</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+
+    <!-- ─── Header ───────────────────────────────────────────────── -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div class="brand-text">
+          <h1>Safetalk.ai</h1>
+          <p class="brand-tagline">Your Digital Guardian</p>
+        </div>
+      </div>
+      <div class="scan-toggle" id="scanToggle" title="Toggle scanning">
+        <div class="toggle-track active" id="toggleTrack">
+          <div class="toggle-thumb"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── Suggestion Banner (Feature 4 — shown when risk elevated) ── -->
+    <section class="suggestion-banner" id="suggestionBanner" style="display: none;">
+      <div class="suggestion-banner-content">
+        <span class="suggestion-banner-icon">💬</span>
+        <span class="suggestion-banner-text" id="suggestionText">—</span>
+      </div>
+      <button class="suggestion-banner-action" id="btnSuggestionAction">Get Support →</button>
+    </section>
+
+    <!-- ─── Live Safety Status ────────────────────────────────────── -->
+    <section class="status-card" id="statusCard">
+      <div class="status-ring-container">
+        <svg class="status-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="status-center">
+          <div class="status-emoji" id="statusEmoji">🟢</div>
+          <div class="status-label" id="statusLabel">SAFE</div>
+        </div>
+      </div>
+      <div class="status-details">
+        <div class="detail-row">
+          <span class="detail-label">Risk Score</span>
+          <span class="detail-value" id="riskScore">0.00</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Messages Scanned</span>
+          <span class="detail-value" id="messageCount">0</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Scan Speed</span>
+          <span class="detail-value" id="scanSpeed">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Current Chat</span>
+          <span class="detail-value" id="currentContact">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Bad Words</span>
+          <span class="detail-value" id="badWordCount">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Conversation Health Meter ─────────────────────────────── -->
+    <section class="health-meter" id="healthSection">
+      <h3 class="section-title">Conversation Health</h3>
+      <div class="meter-grid">
+        <div class="meter-item">
+          <span class="meter-label">Tone</span>
+          <div class="meter-bar">
+            <div class="meter-fill" id="toneBar" style="width:15%"></div>
+          </div>
+        </div>
+        <div class="meter-item">
+          <span class="meter-label">Escalation</span>
+          <div class="meter-bar">
+            <div class="meter-fill meter-warn" id="escalationBar" style="width:8%"></div>
+          </div>
+        </div>
+        <div class="meter-item">
+          <span class="meter-label">Manipulation</span>
+          <div class="meter-bar">
+            <div class="meter-fill meter-danger" id="manipBar" style="width:5%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Risk Flags (Feature 1) ────────────────────────────────── -->
+    <section class="flags-section" id="flagsSection" style="display: none;">
+      <h3 class="section-title">🚩 Risk Indicators</h3>
+      <div class="flags-container" id="flagsContainer"></div>
+    </section>
+
+    <!-- ─── Explanation (Feature 1) ───────────────────────────────── -->
+    <section class="explanation-section" id="explanationSection" style="display: none;">
+      <h3 class="section-title">
+        💡 Analysis
+        <button class="explanation-toggle" id="explanationToggle">▼</button>
+      </h3>
+      <div class="explanation-content" id="explanationContent"></div>
+    </section>
+
+    <!-- ─── Alert Feed ────────────────────────────────────────────── -->
+    <section class="alert-feed" id="alertFeed">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 class="section-title" style="margin-bottom: 0;">Recent Alerts</h3>
+        <button id="btnClearAlerts" style="background: none; border: none; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: color 0.2s;">Clear</button>
+      </div>
+      <div class="alert-list" id="alertList">
+        <div class="empty-state">
+          <span class="empty-icon">✨</span>
+          <p>No alerts — conversations look safe</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Quick Actions ─────────────────────────────────────────── -->
+    <section class="quick-actions">
+      <button class="action-btn" id="btnExplain">
+        <span class="action-icon">💡</span>
+        <span>Explain what's happening</span>
+      </button>
+      <button class="action-btn" id="btnSupport">
+        <span class="action-icon">💬</span>
+        <span>Get Support</span>
+      </button>
+      <button class="action-btn action-btn-muted" id="btnMute">
+        <span class="action-icon">🔇</span>
+        <span>Mute Warnings</span>
+      </button>
+    </section>
+
+    <!-- ─── Bad Word Threshold Setting ────────────────────────────── -->
+    <section class="threshold-setting">
+      <div class="threshold-row">
+        <span class="threshold-label">Bad Word Threshold</span>
+        <div class="threshold-control">
+          <button class="threshold-btn" id="thresholdDown">−</button>
+          <span class="threshold-value" id="thresholdValue">0</span>
+          <button class="threshold-btn" id="thresholdUp">+</button>
+        </div>
+      </div>
+      <p class="threshold-hint">Words before escalation (0 = every word triggers)</p>
+    </section>
+
+    <!-- ─── Trust Footer ──────────────────────────────────────────── -->
+    <footer class="trust-footer">
+      <span class="trust-icon">🔒</span>
+      <span class="trust-text">No messages stored — processed locally</span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

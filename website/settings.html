@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Settings & Privacy</title>
+  <meta name="description" content="Safetalk.ai Settings — manage protection preferences, detection sensitivity, platform toggles, and privacy controls.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    /* ─── Settings-Specific ─────────────────────────────────────── */
+    .settings-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+    }
+
+    /* Sidebar Nav */
+    .settings-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .settings-nav-item {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .settings-nav-item:hover {
+      color: var(--brand-dark);
+      background: var(--bg-secondary);
+    }
+
+    .settings-nav-item.active {
+      color: var(--brand-dark);
+      font-weight: 700;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-pressed-sm);
+    }
+
+    /* Setting Groups */
+    .setting-group {
+      margin-bottom: 24px;
+    }
+
+    .setting-group h3 {
+      margin-bottom: 20px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .setting-row-info h4 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .setting-row-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Platform row with icon */
+    .platform-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .platform-icon {
+      font-size: 28px;
+    }
+
+    /* Sensitivity slider section */
+    .sensitivity-section {
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+
+    .sensitivity-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .sensitivity-value {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    /* Data Transparency */
+    .transparency-card {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .transparency-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .transparency-text h4 {
+      font-size: 17px;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+    }
+
+    .transparency-text p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Bias feedback */
+    .bias-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Child safety toggle */
+    .child-safety-card {
+      padding: 24px;
+      border-left: 4px solid var(--safe);
+    }
+
+    .child-safety-card h4 {
+      font-size: 18px;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+    }
+
+    .child-safety-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Danger zone */
+    .danger-section {
+      border-left: 4px solid var(--danger);
+    }
+
+    .danger-row {
+      border: 1px solid rgba(235, 87, 87, 0.15);
+    }
+
+    /* Actions */
+    .settings-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .settings-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────────── -->
+  <nav class="neu-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk-insight.html">Risk Insight</a>
+        <a href="counselor.html">AI Counselor</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="education.html">Education</a>
+        <a href="settings.html" class="active">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-bell">🔔</div>
+        <a href="profile.html" class="nav-avatar" style="text-decoration:none;">ST</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <div class="page-header">
+      <h1>⚙️ Settings & Privacy</h1>
+      <p>Manage your protection preferences and privacy controls.</p>
+    </div>
+
+    <div class="settings-layout">
+      <!-- ─── Sidebar Nav ────────────────────────────────────────── -->
+      <div class="neu-card" style="padding: 24px; height: fit-content;">
+        <div class="settings-nav-list">
+          <div class="settings-nav-item active" onclick="scrollToSection(event, 'general')">General</div>
+          <div class="settings-nav-item" onclick="scrollToSection(event, 'platforms')">Platforms</div>
+          <div class="settings-nav-item" onclick="scrollToSection(event, 'sensitivity')">Sensitivity</div>
+          <div class="settings-nav-item" onclick="scrollToSection(event, 'privacy')">Privacy & Data</div>
+          <div class="settings-nav-item" onclick="scrollToSection(event, 'child-safety')">Child Safety</div>
+          <div class="settings-nav-item text-danger" onclick="scrollToSection(event, 'danger')">⚠️ Danger Zone</div>
+        </div>
+      </div>
+
+      <!-- ─── Settings Content ───────────────────────────────────── -->
+      <div>
+        <!-- General -->
+        <div class="neu-card setting-group" id="general">
+          <h3>General</h3>
+          <div class="setting-row">
+            <div class="setting-row-info">
+              <h4>Enable Protection</h4>
+              <p>Turn on/off real-time conversation monitoring</p>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox" checked>
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row-info">
+              <h4>Show In-Page Alerts</h4>
+              <p>Display risk alerts directly on chat platforms</p>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox" checked>
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-row-info">
+              <h4>Sound Notifications</h4>
+              <p>Play sound when high-risk patterns are detected</p>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox">
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Monitored Platforms -->
+        <div class="neu-card setting-group" id="platforms">
+          <h3>Monitored Platforms</h3>
+          <p style="color: var(--text-secondary); font-size: 15px; margin-bottom: 20px;">
+            Select which platforms Safetalk.ai should monitor.
+          </p>
+          <div class="setting-row">
+            <div class="platform-row">
+              <span class="platform-icon">💬</span>
+              <div class="setting-row-info">
+                <h4>WhatsApp Web</h4>
+                <p>web.whatsapp.com</p>
+              </div>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox" checked>
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="platform-row">
+              <span class="platform-icon">📷</span>
+              <div class="setting-row-info">
+                <h4>Instagram DMs</h4>
+                <p>instagram.com</p>
+              </div>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox" checked>
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="platform-row">
+              <span class="platform-icon">✈️</span>
+              <div class="setting-row-info">
+                <h4>Telegram Web</h4>
+                <p>web.telegram.org</p>
+              </div>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox">
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="platform-row">
+              <span class="platform-icon">📘</span>
+              <div class="setting-row-info">
+                <h4>Messenger</h4>
+                <p>messenger.com</p>
+              </div>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox">
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sensitivity -->
+        <div class="neu-card setting-group" id="sensitivity">
+          <h3>Detection Sensitivity</h3>
+          <div class="neu-card-pressed sensitivity-section">
+            <h4 style="font-size: 17px; color: var(--brand-dark); margin-bottom: 16px;">Risk Detection Level</h4>
+            <input type="range" class="neu-slider" min="1" max="3" value="2" id="sensitivity-slider" oninput="updateSensitivity(this.value)">
+            <div class="sensitivity-labels">
+              <span>Standard</span>
+              <span>Balanced</span>
+              <span>Sensitive (child-safe)</span>
+            </div>
+            <div class="sensitivity-value" id="sensitivity-value">Balanced Mode</div>
+          </div>
+        </div>
+
+        <!-- Privacy & Data -->
+        <div class="neu-card setting-group" id="privacy">
+          <h3>Privacy & Data Transparency</h3>
+
+          <div class="transparency-card neu-card-sm mb-16">
+            <span class="transparency-icon">🏠</span>
+            <div class="transparency-text">
+              <h4>Processed Locally</h4>
+              <p>All conversation analysis happens on your device. No data is ever sent to external servers.</p>
+            </div>
+          </div>
+
+          <div class="transparency-card neu-card-sm mb-16">
+            <span class="transparency-icon">🚫</span>
+            <div class="transparency-text">
+              <h4>No Permanent Storage</h4>
+              <p>Messages are analyzed in real-time and discarded. Only risk scores are temporarily cached.</p>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-row-info">
+              <h4>View Stored Vectors</h4>
+              <p>Inspect what data is currently cached locally</p>
+            </div>
+            <button id="btn-view-data" class="neu-btn" style="font-size: 14px; padding: 10px 20px;">View Data →</button>
+          </div>
+
+          <button id="btn-send-feedback" class="neu-btn bias-btn mt-16" style="border-left: 3px solid var(--warn);">
+            🤔 This was misunderstood — Send feedback
+          </button>
+        </div>
+
+        <!-- Child Safety Mode -->
+        <div class="neu-card child-safety-card setting-group" id="child-safety">
+          <div class="flex flex-between items-center">
+            <div>
+              <h4>🧒 Child Safety Mode</h4>
+              <p>Lowers detection thresholds and activates stricter text normalization. Recommended for users under 16.</p>
+            </div>
+            <label class="neu-toggle">
+              <input type="checkbox">
+              <span class="neu-toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="neu-card setting-group danger-section" id="danger">
+          <h3 class="text-danger" style="font-size: 22px;">⚠️ Danger Zone</h3>
+          <div class="setting-row danger-row">
+            <div class="setting-row-info">
+              <h4 class="text-danger">Clear All Data</h4>
+              <p>Delete all conversation history, settings, and cached data</p>
+            </div>
+            <button id="btn-clear-data" class="neu-btn neu-btn-danger" style="font-size: 14px; padding: 10px 20px;">Clear Data</button>
+          </div>
+          <div class="setting-row danger-row">
+            <div class="setting-row-info">
+              <h4 class="text-danger">Reset to Defaults</h4>
+              <p>Restore all settings to their default values</p>
+            </div>
+            <button id="btn-reset-defaults" class="neu-btn neu-btn-danger" style="font-size: 14px; padding: 10px 20px;">Reset</button>
+          </div>
+        </div>
+
+        <!-- Save Actions -->
+        <div class="settings-actions">
+          <button id="btn-cancel" class="neu-btn">Cancel</button>
+          <button id="btn-save" class="neu-btn neu-btn-primary">Save Changes</button>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="trust-strip mt-24">
+          <span class="lock-icon">🔒</span>
+          <span>No messages stored — all analysis processed locally</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000';
+
+    function scrollToSection(ev, id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelectorAll('.settings-nav-item').forEach(item => item.classList.remove('active'));
+        if (ev && ev.currentTarget) {
+          ev.currentTarget.classList.add('active');
+        } else if (window.event && window.event.currentTarget) {
+          window.event.currentTarget.classList.add('active');
+        }
+      }
+    }
+
+    function updateSensitivity(val) {
+      const labels = { 1: 'Standard Mode', 2: 'Balanced Mode', 3: 'Sensitive Mode (Child-Safe)' };
+      document.getElementById('sensitivity-value').textContent = labels[val] || 'Balanced Mode';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // ─── Load saved settings ──────────────────────────────────────
+      const saved = JSON.parse(localStorage.getItem('safetalk_settings') || '{}');
+
+      // General toggles
+      const generalToggles = document.querySelectorAll('#general .neu-toggle input');
+      if (generalToggles[0] && saved.scanEnabled !== undefined) generalToggles[0].checked = saved.scanEnabled;
+      if (generalToggles[1] && saved.showAlerts !== undefined) generalToggles[1].checked = saved.showAlerts;
+      if (generalToggles[2] && saved.soundNotifications !== undefined) generalToggles[2].checked = saved.soundNotifications;
+
+      // Platform toggles
+      const platformToggles = document.querySelectorAll('#platforms .neu-toggle input');
+      if (saved.platforms) {
+        if (platformToggles[0]) platformToggles[0].checked = saved.platforms.whatsapp !== false;
+        if (platformToggles[1]) platformToggles[1].checked = saved.platforms.instagram !== false;
+        if (platformToggles[2]) platformToggles[2].checked = saved.platforms.telegram !== false;
+        if (platformToggles[3]) platformToggles[3].checked = saved.platforms.messenger !== false;
+      }
+
+      // Sensitivity
+      if (saved.sensitivityLevel) {
+        document.getElementById('sensitivity-slider').value = saved.sensitivityLevel;
+        updateSensitivity(saved.sensitivityLevel);
+      }
+
+      // Child safety
+      const childToggle = document.querySelector('#child-safety .neu-toggle input');
+      if (childToggle && saved.childSafeMode !== undefined) childToggle.checked = saved.childSafeMode;
+
+      // ─── Save Button ──────────────────────────────────────────────
+      document.getElementById('btn-save').addEventListener('click', () => {
+        const gToggles = document.querySelectorAll('#general .neu-toggle input');
+        const pToggles = document.querySelectorAll('#platforms .neu-toggle input');
+        const sensitivitySlider = document.getElementById('sensitivity-slider');
+        const childSafe = document.querySelector('#child-safety .neu-toggle input');
+
+        const settings = {
+          scanEnabled: gToggles[0]?.checked ?? true,
+          showAlerts: gToggles[1]?.checked ?? true,
+          soundNotifications: gToggles[2]?.checked ?? false,
+          platforms: {
+            whatsapp: pToggles[0]?.checked ?? true,
+            instagram: pToggles[1]?.checked ?? true,
+            telegram: pToggles[2]?.checked ?? false,
+            messenger: pToggles[3]?.checked ?? false,
+          },
+          sensitivityLevel: parseInt(sensitivitySlider?.value || 2),
+          sensitivityMode: sensitivitySlider?.value == 3 ? 'sensitive' : 'standard',
+          childSafeMode: childSafe?.checked ?? false,
+        };
+
+        localStorage.setItem('safetalk_settings', JSON.stringify(settings));
+
+        // Show success feedback
+        const btn = document.getElementById('btn-save');
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Saved!';
+        btn.style.background = 'var(--safe)';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+
+      // ─── Cancel Button ────────────────────────────────────────────
+      document.getElementById('btn-cancel').addEventListener('click', () => {
+        window.location.reload();
+      });
+
+      // ─── Clear All Data (Danger Zone) ─────────────────────────────
+      const clearBtn = document.getElementById('btn-clear-data');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', async () => {
+          if (!confirm('⚠️ Are you sure you want to delete ALL behavioral data?\n\nThis action cannot be undone.')) return;
+          try {
+            await fetch(`${API_BASE}/api/privacy/delete`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ delete_all: true, delete_feedback: true })
+            });
+            localStorage.removeItem('safetalk_last_risk');
+            clearBtn.textContent = '✓ Data Cleared';
+            setTimeout(() => { clearBtn.textContent = 'Clear Data'; }, 2000);
+          } catch(e) {
+            alert('Could not reach the backend server. Please ensure it is running.');
+          }
+        });
+      }
+
+      // Reset to Defaults button
+      const resetBtn = document.getElementById('btn-reset-defaults');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (!confirm('Reset all settings to their default values?')) return;
+          localStorage.removeItem('safetalk_settings');
+          window.location.reload();
+        });
+      }
+
+      // ─── View Data Button ─────────────────────────────────────────
+      const viewDataBtn = document.getElementById('btn-view-data');
+      if (viewDataBtn) {
+        viewDataBtn.addEventListener('click', async () => {
+          try {
+            const resp = await fetch(`${API_BASE}/api/privacy/audit`);
+            const data = await resp.json();
+
+            // Display in a modal-like overlay
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;';
+            overlay.innerHTML = `
+              <div style="background:var(--bg-primary);border-radius:16px;padding:32px;max-width:600px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+                <h3 style="margin-bottom:16px;">📊 Stored Data Audit</h3>
+                <p style="color:var(--text-secondary);margin-bottom:12px;">${data.privacy_note || 'No raw messages stored.'}</p>
+                <p><strong>Total contacts tracked:</strong> ${data.total_contacts || 0}</p>
+                <p><strong>Feedback entries:</strong> ${data.feedback_count || 0}</p>
+                <pre style="background:var(--bg-secondary);padding:16px;border-radius:8px;font-size:12px;overflow-x:auto;margin-top:16px;max-height:300px;">${JSON.stringify(data, null, 2)}</pre>
+                <button class="neu-btn" style="margin-top:16px;width:100%;" onclick="this.closest('div[style]').parentElement.remove()">Close</button>
+              </div>
+            `;
+            document.body.appendChild(overlay);
+          } catch(e) {
+            alert('Backend not reachable. Start the server with: python run.py');
+          }
+        });
+      }
+
+      // ─── Feedback Button ──────────────────────────────────────────
+      const feedbackBtn = document.getElementById('btn-send-feedback');
+      if (feedbackBtn) {
+        feedbackBtn.addEventListener('click', () => {
+          const lastRisk = JSON.parse(localStorage.getItem('safetalk_last_risk') || '{}');
+          const intent = lastRisk.nlp?.intent || 'unknown';
+          const correct = prompt(`The system classified the last message as "${intent}".\n\nWhat should it have been? (e.g., benign, grooming, threat, harassment)`);
+          if (!correct) return;
+
+          fetch(`${API_BASE}/api/feedback`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: 'feedback from settings page',
+              predicted_intent: intent,
+              correct_intent: correct,
+              feedback_type: 'misclassification',
+            })
+          })
+          .then(r => r.json())
+          .then(() => {
+            feedbackBtn.textContent = '✓ Feedback Sent!';
+            setTimeout(() => { feedbackBtn.textContent = '🤔 This was misunderstood — Send feedback'; }, 2000);
+          })
+          .catch(() => alert('Backend not reachable.'));
+        });
+      }
+    });
+  </script>
+
+<script src="nav-bell.js"></script>
+</body>
+</html>

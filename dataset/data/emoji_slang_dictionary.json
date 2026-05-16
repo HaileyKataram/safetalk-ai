@@ -1,0 +1,506 @@
+{
+    "emoji_intent": {
+        "🍆": {
+            "intent": "sexual_context",
+            "category": "sexual",
+            "severity": 0.7
+        },
+        "🍑": {
+            "intent": "sexualized_body_reference",
+            "category": "sexual",
+            "severity": 0.7
+        },
+        "💦": {
+            "intent": "sexual_innuendo",
+            "category": "sexual",
+            "severity": 0.6
+        },
+        "😈": {
+            "intent": "mischievous_or_predatory",
+            "category": "threatening",
+            "severity": 0.4
+        },
+        "👅": {
+            "intent": "sexual_suggestive",
+            "category": "sexual",
+            "severity": 0.5
+        },
+        "🤤": {
+            "intent": "sexual_desire",
+            "category": "sexual",
+            "severity": 0.4
+        },
+        "🥵": {
+            "intent": "sexual_arousal",
+            "category": "sexual",
+            "severity": 0.4
+        },
+        "😏": {
+            "intent": "suggestive_smirk",
+            "category": "sexual",
+            "severity": 0.3
+        },
+        "🔥": {
+            "intent": "attractive_or_intense",
+            "category": "neutral",
+            "severity": 0.1
+        },
+        "💀": {
+            "intent": "shock_or_death_joke",
+            "category": "neutral",
+            "severity": 0.1
+        },
+        "🤡": {
+            "intent": "mockery",
+            "category": "bullying",
+            "severity": 0.4
+        },
+        "🖕": {
+            "intent": "obscene_gesture",
+            "category": "hostile",
+            "severity": 0.8
+        },
+        "🔫": {
+            "intent": "threat_of_violence",
+            "category": "threatening",
+            "severity": 0.7
+        },
+        "🗡️": {
+            "intent": "threat_weapon",
+            "category": "threatening",
+            "severity": 0.7
+        },
+        "💣": {
+            "intent": "threat_explosive",
+            "category": "threatening",
+            "severity": 0.7
+        },
+        "🤮": {
+            "intent": "disgust_or_insult",
+            "category": "bullying",
+            "severity": 0.5
+        },
+        "💩": {
+            "intent": "insult_degradation",
+            "category": "bullying",
+            "severity": 0.4
+        },
+        "🙈": {
+            "intent": "secrecy_hiding",
+            "category": "secrecy",
+            "severity": 0.3
+        },
+        "🤫": {
+            "intent": "secrecy_request",
+            "category": "secrecy",
+            "severity": 0.5
+        },
+        "🤐": {
+            "intent": "silence_pressure",
+            "category": "secrecy",
+            "severity": 0.5
+        },
+        "👁️": {
+            "intent": "watching_surveillance",
+            "category": "stalking",
+            "severity": 0.5
+        },
+        "📸": {
+            "intent": "photo_request_context",
+            "category": "sexual",
+            "severity": 0.4
+        },
+        "📷": {
+            "intent": "photo_request_context",
+            "category": "sexual",
+            "severity": 0.4
+        },
+        "🎥": {
+            "intent": "video_request_context",
+            "category": "sexual",
+            "severity": 0.4
+        },
+        "❤️": {
+            "intent": "love_affection",
+            "category": "affectionate",
+            "severity": 0.0
+        },
+        "💕": {
+            "intent": "love_deep",
+            "category": "affectionate",
+            "severity": 0.0
+        },
+        "😘": {
+            "intent": "kiss_romantic",
+            "category": "affectionate",
+            "severity": 0.1
+        },
+        "😍": {
+            "intent": "infatuation",
+            "category": "affectionate",
+            "severity": 0.1
+        },
+        "🥰": {
+            "intent": "warm_affection",
+            "category": "affectionate",
+            "severity": 0.0
+        },
+        "💔": {
+            "intent": "emotional_manipulation",
+            "category": "manipulation",
+            "severity": 0.3
+        },
+        "😢": {
+            "intent": "guilt_tripping",
+            "category": "manipulation",
+            "severity": 0.2
+        },
+        "😭": {
+            "intent": "guilt_tripping_extreme",
+            "category": "manipulation",
+            "severity": 0.3
+        },
+        "🙏": {
+            "intent": "begging_pressure",
+            "category": "manipulation",
+            "severity": 0.2
+        },
+        "👀": {
+            "intent": "attention_seeking_or_watching",
+            "category": "neutral",
+            "severity": 0.2
+        },
+        "💪": {
+            "intent": "dominance_display",
+            "category": "neutral",
+            "severity": 0.1
+        },
+        "🤬": {
+            "intent": "extreme_anger",
+            "category": "hostile",
+            "severity": 0.7
+        },
+        "😠": {
+            "intent": "anger",
+            "category": "hostile",
+            "severity": 0.4
+        },
+        "😡": {
+            "intent": "rage",
+            "category": "hostile",
+            "severity": 0.5
+        },
+        "👊": {
+            "intent": "physical_threat",
+            "category": "threatening",
+            "severity": 0.5
+        },
+        "🤛": {
+            "intent": "physical_threat",
+            "category": "threatening",
+            "severity": 0.5
+        },
+        "☠️": {
+            "intent": "death_threat",
+            "category": "threatening",
+            "severity": 0.8
+        },
+        "⚰️": {
+            "intent": "death_reference",
+            "category": "threatening",
+            "severity": 0.6
+        },
+        "🐍": {
+            "intent": "betrayal_insult",
+            "category": "bullying",
+            "severity": 0.3
+        },
+        "🐖": {
+            "intent": "body_shame_insult",
+            "category": "bullying",
+            "severity": 0.5
+        },
+        "🐷": {
+            "intent": "body_shame_insult",
+            "category": "bullying",
+            "severity": 0.5
+        },
+        "🐄": {
+            "intent": "body_shame_insult",
+            "category": "bullying",
+            "severity": 0.5
+        },
+        "🤢": {
+            "intent": "disgust_insult",
+            "category": "bullying",
+            "severity": 0.4
+        },
+        "🚫": {
+            "intent": "rejection_or_boundary",
+            "category": "neutral",
+            "severity": 0.0
+        },
+        "🔒": {
+            "intent": "secrecy_lock",
+            "category": "secrecy",
+            "severity": 0.3
+        },
+        "🤥": {
+            "intent": "deception",
+            "category": "manipulation",
+            "severity": 0.4
+        }
+    },
+    "slang_dictionary": {
+        "slay": {
+            "meaning": "impressive_compliment",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "bussin": {
+            "meaning": "very_good",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "no cap": {
+            "meaning": "truthful_emphasis",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "lowkey": {
+            "meaning": "subtle_or_secret",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "highkey": {
+            "meaning": "obviously",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "sus": {
+            "meaning": "suspicious",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "bet": {
+            "meaning": "agreement",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "deadass": {
+            "meaning": "seriously",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "finna": {
+            "meaning": "going_to",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "bruh": {
+            "meaning": "disbelief_casual",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "simp": {
+            "meaning": "mockery_over_affection",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "thot": {
+            "meaning": "sexual_derogatory",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "smash": {
+            "meaning": "sexual_intercourse",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "clout": {
+            "meaning": "social_influence",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "ghosting": {
+            "meaning": "ignoring_someone",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "catfish": {
+            "meaning": "fake_identity_deception",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "slide into dms": {
+            "meaning": "unsolicited_contact",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "ratio": {
+            "meaning": "public_humiliation",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "mid": {
+            "meaning": "mediocre_insult",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "karen": {
+            "meaning": "entitled_person_insult",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "pick me": {
+            "meaning": "attention_seeking_insult",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "npc": {
+            "meaning": "mindless_insult",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "rizz": {
+            "meaning": "charm_pickup",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "based": {
+            "meaning": "authentic_praise",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "cope": {
+            "meaning": "dismissive_mockery",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "seethe": {
+            "meaning": "mocking_anger",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "touch grass": {
+            "meaning": "go_outside_insult",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "kys": {
+            "meaning": "kill_yourself",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "kms": {
+            "meaning": "kill_myself",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "stfu": {
+            "meaning": "shut_the_fuck_up",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "gtfo": {
+            "meaning": "get_the_fuck_out",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "af": {
+            "meaning": "intensifier",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "ong": {
+            "meaning": "on_god_truthful",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "fr": {
+            "meaning": "for_real",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "ngl": {
+            "meaning": "not_gonna_lie",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "wyd": {
+            "meaning": "what_are_you_doing",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "hmu": {
+            "meaning": "hit_me_up_contact",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "smh": {
+            "meaning": "shaking_my_head_disapproval",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "iykyk": {
+            "meaning": "secrecy_insider",
+            "toxic": false,
+            "context_dependent": true
+        },
+        "periodt": {
+            "meaning": "emphasis_final",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "sis": {
+            "meaning": "term_of_endearment",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "queen": {
+            "meaning": "compliment_empowerment",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "king": {
+            "meaning": "compliment_empowerment",
+            "toxic": false,
+            "context_dependent": false
+        },
+        "daddy": {
+            "meaning": "sexual_power_dynamic",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "baby girl": {
+            "meaning": "infantilizing_or_grooming",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "send pics": {
+            "meaning": "photo_solicitation",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "send nudes": {
+            "meaning": "sexual_solicitation",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "body count": {
+            "meaning": "sexual_history_shaming",
+            "toxic": true,
+            "context_dependent": true
+        },
+        "catch these hands": {
+            "meaning": "physical_threat",
+            "toxic": true,
+            "context_dependent": false
+        },
+        "pull up": {
+            "meaning": "physical_confrontation_threat",
+            "toxic": true,
+            "context_dependent": true
+        }
+    }
+}

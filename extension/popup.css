@@ -1,0 +1,642 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Safetalk.ai — Extension Popup Styles (Neumorphic Design System v2)
+   Calm, safe, supportive. Never alarming or clinical.
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #E6EBF1;
+  --bg-secondary: #EEF2F7;
+  --surface-light: #F5F8FC;
+  --surface-dark: #D6DCE6;
+  --text-primary: #2E3440;
+  --text-secondary: #6B7280;
+  --safe: #6FCF97;
+  --warn: #F2C94C;
+  --danger: #EB5757;
+  --info: #56CCF2;
+  --accent: #7B9ACC;
+  --brand-dark: #1E3A5F;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow-raised: 8px 8px 16px #C8CFD9, -8px -8px 16px #FFFFFF;
+  --shadow-raised-sm: 5px 5px 10px #C8CFD9, -5px -5px 10px #FFFFFF;
+  --shadow-raised-xs: 3px 3px 6px #C8CFD9, -3px -3px 6px #FFFFFF;
+  --shadow-pressed: inset 6px 6px 12px #C8CFD9, inset -6px -6px 12px #FFFFFF;
+  --shadow-pressed-sm: inset 4px 4px 8px #C8CFD9, inset -4px -4px 8px #FFFFFF;
+  --shadow-float: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 380px;
+  min-height: 520px;
+  background: var(--bg-primary);
+  font-family: Arial, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────── */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 28px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.brand h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand-dark);
+  letter-spacing: -0.3px;
+}
+
+.brand-tagline {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ─── Toggle ──────────────────────────────────────────────────────────── */
+.scan-toggle {
+  cursor: pointer;
+  padding: 4px;
+}
+
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  position: relative;
+  box-shadow: var(--shadow-pressed-sm);
+  transition: all 0.3s ease;
+}
+
+.toggle-track.active {
+  box-shadow: inset 4px 4px 8px rgba(111,207,151,0.3),
+              inset -4px -4px 8px rgba(111,207,151,0.1);
+}
+
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+}
+
+.toggle-track.active .toggle-thumb {
+  left: 23px;
+  background: var(--safe);
+}
+
+/* ─── Suggestion Banner (Feature 4) ───────────────────────────────────── */
+.suggestion-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 16px 10px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(123,154,204,0.15), rgba(86,204,242,0.1));
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--shadow-raised-xs);
+  animation: suggestion-pulse 3s infinite;
+}
+
+.suggestion-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.suggestion-banner-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.suggestion-banner-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brand-dark);
+  line-height: 1.3;
+}
+
+.suggestion-banner-action {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.suggestion-banner-action:hover {
+  background: #2E5EA8;
+}
+
+@keyframes suggestion-pulse {
+  0%, 100% { box-shadow: var(--shadow-raised-xs); }
+  50% { box-shadow: var(--shadow-raised-xs), 0 0 10px rgba(123,154,204,0.2); }
+}
+
+/* ─── Status Card ─────────────────────────────────────────────────────── */
+.status-card {
+  margin: 4px 16px 12px;
+  padding: 20px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.status-card.safe { animation: pulse-safe 3s infinite; }
+.status-card.warn { animation: pulse-warn 2.5s infinite; }
+.status-card.danger { animation: pulse-danger 2s infinite; }
+
+.status-ring-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.status-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--surface-dark);
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--safe);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 326.73;
+  stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset 1s ease, stroke 0.5s ease;
+}
+
+.ring-fill.warn { stroke: var(--warn); }
+.ring-fill.danger { stroke: var(--danger); }
+
+.status-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.status-emoji {
+  font-size: 24px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.status-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.status-details {
+  flex: 1;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.detail-warn {
+  color: #92400E !important;
+}
+
+.detail-danger {
+  color: var(--danger) !important;
+  font-weight: 700 !important;
+}
+
+/* ─── Health Meters ───────────────────────────────────────────────────── */
+.health-meter {
+  margin: 0 16px 12px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meter-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.meter-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-primary);
+  border-radius: 4px;
+  box-shadow: var(--shadow-pressed-sm);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--safe);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.meter-warn { background: var(--warn); }
+.meter-danger { background: var(--danger); }
+
+/* ─── Flags Section (Feature 1) ───────────────────────────────────────── */
+.flags-section {
+  margin: 0 16px 12px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.flags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.flag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(235, 87, 87, 0.08);
+  color: #922B21;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid rgba(235, 87, 87, 0.15);
+  animation: flag-pop 0.3s ease;
+}
+
+.flag-chip-icon {
+  font-size: 10px;
+}
+
+@keyframes flag-pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Explanation Section (Feature 1) ──────────────────────────────────── */
+.explanation-section {
+  margin: 0 16px 12px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.explanation-toggle {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: transform 0.3s;
+  padding: 2px 6px;
+}
+
+.explanation-toggle:hover {
+  color: var(--brand-dark);
+}
+
+.explanation-content {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pressed-sm);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 12px;
+  transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+/* ─── Alert Feed ──────────────────────────────────────────────────────── */
+.alert-feed {
+  margin: 0 16px 12px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.alert-list {
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.alert-list::-webkit-scrollbar { width: 4px; }
+.alert-list::-webkit-scrollbar-thumb { background: var(--surface-dark); border-radius: 2px; }
+
+.empty-state {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.empty-icon {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.alert-item {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--warn);
+  box-shadow: var(--shadow-raised-xs);
+  animation: alertFade 0.3s ease;
+}
+
+.alert-item.alert-high {
+  border-left-color: var(--danger);
+  box-shadow: var(--shadow-raised-xs), 0 0 12px rgba(235, 87, 87, 0.15);
+}
+
+.alert-item-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.alert-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.alert-badge-moderate {
+  background: rgba(242,201,76,0.2);
+  color: #92400E;
+}
+
+.alert-badge-high {
+  background: rgba(235,87,87,0.2);
+  color: #922B21;
+}
+
+.alert-time {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+.alert-text {
+  font-size: 11px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.alert-intent {
+  font-size: 10px;
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+/* ─── Quick Actions ───────────────────────────────────────────────────── */
+.quick-actions {
+  margin: 0 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+  box-shadow: var(--shadow-raised-xs);
+}
+
+.action-btn:active {
+  box-shadow: var(--shadow-pressed-sm);
+}
+
+.action-btn-muted {
+  opacity: 0.7;
+}
+
+.action-icon {
+  font-size: 16px;
+}
+
+/* ─── Threshold Setting (Feature 3) ───────────────────────────────────── */
+.threshold-setting {
+  margin: 0 16px 12px;
+  padding: 14px 16px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.threshold-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.threshold-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.threshold-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.threshold-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: none;
+  box-shadow: var(--shadow-raised-xs);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.threshold-btn:hover {
+  box-shadow: var(--shadow-pressed-sm);
+}
+
+.threshold-btn:active {
+  box-shadow: var(--shadow-pressed-sm);
+}
+
+.threshold-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand-dark);
+  min-width: 24px;
+  text-align: center;
+}
+
+.threshold-hint {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* ─── Trust Footer ────────────────────────────────────────────────────── */
+.trust-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px 16px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: var(--shadow-pressed-sm);
+  margin: 0 16px 8px;
+}
+
+.trust-icon {
+  font-size: 12px;
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────── */
+@keyframes alertFade {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-safe {
+  0%, 100% { box-shadow: var(--shadow-raised); }
+  50% { box-shadow: var(--shadow-raised), 0 0 12px rgba(111,207,151,0.3); }
+}
+
+@keyframes pulse-warn {
+  0%, 100% { box-shadow: var(--shadow-raised); }
+  50% { box-shadow: var(--shadow-raised), 0 0 14px rgba(242,201,76,0.3); }
+}
+
+@keyframes pulse-danger {
+  0%, 100% { box-shadow: var(--shadow-raised); }
+  50% { box-shadow: var(--shadow-raised), 0 0 18px rgba(235,87,87,0.3); }
+}

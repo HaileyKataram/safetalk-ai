@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Simulation & Awareness</title>
+  <meta name="description" content="Safetalk.ai Simulation Mode — interactive escalation simulator, intervention comparison, and educational demonstrations.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    /* ─── Simulation-Specific Styles ────────────────────────────── */
+    .sim-hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .sim-hero h1 { margin-bottom: 8px; }
+
+    /* Escalation Simulator */
+    .sim-timeline-wrapper {
+      padding: 32px;
+      overflow-x: auto;
+    }
+
+    .sim-timeline {
+      position: relative;
+      min-width: 800px;
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .sim-path-svg {
+      position: absolute;
+      top: 24px;
+      left: 5%;
+      right: 5%;
+      height: 6px;
+      z-index: 1;
+    }
+
+    .sim-path-line {
+      stroke-width: 6;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .sim-path-glow {
+      stroke-width: 10;
+      stroke-linecap: round;
+      fill: none;
+      opacity: 0.3;
+      filter: blur(3px);
+    }
+
+    .sim-node {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sim-dot-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .sim-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .sim-dot.active { transform: scale(1.1); }
+    .sim-dot.safe-glow { box-shadow: var(--shadow-raised-sm), var(--glow-safe); }
+    .sim-dot.warn-glow { box-shadow: var(--shadow-raised-sm), var(--glow-warn); }
+    .sim-dot.danger-glow { box-shadow: var(--shadow-raised-sm), var(--glow-danger); animation: pulse-danger 2s infinite; }
+
+    .sim-stage-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+    }
+
+    .sim-stage-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      max-width: 120px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    /* Intervention Comparison */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .comparison-card {
+      padding: 32px;
+    }
+
+    .comparison-vs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .comparison-card h3 {
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .comparison-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .comparison-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    /* Educational Tooltips */
+    .edu-tooltip-card {
+      padding: 24px;
+      border-left: 4px solid var(--info);
+    }
+
+    .edu-tooltip-card h4 {
+      color: var(--brand-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .edu-tooltip-card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .edu-tooltip-card .phase-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Risk path animated */
+    .risk-path-container {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .risk-path-svg {
+      width: 100%;
+      max-width: 700px;
+      height: 120px;
+    }
+
+    .risk-path-main {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1000;
+      animation: glow-path 3s ease forwards;
+    }
+
+    .risk-path-bg {
+      fill: none;
+      stroke: var(--surface-dark);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    /* Controls */
+    .sim-controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .comparison-vs {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────────── -->
+  <nav class="neu-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk-insight.html">Risk Insight</a>
+        <a href="counselor.html">AI Counselor</a>
+        <a href="simulation.html" class="active">Simulation</a>
+        <a href="education.html">Education</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-bell">🔔</div>
+        <a href="profile.html" class="nav-avatar" style="text-decoration:none;">ST</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+
+    <div class="sim-hero">
+      <h1>🧪 Simulation & Awareness</h1>
+      <p style="color: var(--text-secondary); font-size: 18px;">
+        Interactive demonstrations for education, school presentations, and project evaluations.
+      </p>
+    </div>
+
+    <!-- ─── What-If Escalation Simulator ────────────────────────── -->
+    <div class="neu-card sim-timeline-wrapper mb-32">
+      <h3 class="mb-8">💡 "What If?" Escalation Simulator</h3>
+      <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 28px;">
+        See how risk evolves if a conversation continues vs. if intervention happens.
+      </p>
+
+      <div class="sim-timeline" id="sim-timeline">
+        <div class="sim-node">
+          <div class="sim-dot-wrapper"><div class="sim-dot safe-glow active" data-step="1">💬</div></div>
+          <div class="sim-stage-label">Greeting</div>
+          <div class="sim-stage-desc">Normal, friendly conversation begins</div>
+        </div>
+        <div class="sim-node">
+          <div class="sim-dot-wrapper"><div class="sim-dot safe-glow" data-step="2">🤝</div></div>
+          <div class="sim-stage-label">Trust Building</div>
+          <div class="sim-stage-desc">Compliments, shared interests, flattery</div>
+        </div>
+        <div class="sim-node">
+          <div class="sim-dot-wrapper"><div class="sim-dot warn-glow" data-step="3">🔒</div></div>
+          <div class="sim-stage-label">Isolation</div>
+          <div class="sim-stage-desc">"Don't tell anyone about us"</div>
+        </div>
+        <div class="sim-node">
+          <div class="sim-dot-wrapper"><div class="sim-dot warn-glow" data-step="4">😰</div></div>
+          <div class="sim-stage-label">Desensitization</div>
+          <div class="sim-stage-desc">Boundary testing, uncomfortable topics</div>
+        </div>
+        <div class="sim-node">
+          <div class="sim-dot-wrapper"><div class="sim-dot danger-glow" data-step="5">⚠️</div></div>
+          <div class="sim-stage-label">Exploitation</div>
+          <div class="sim-stage-desc">Direct pressure, threats, coercion</div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <button class="neu-btn" id="btn-play" onclick="playSim()">▶ Play Simulation</button>
+        <button class="neu-btn" id="btn-intervene" onclick="showIntervention()">🛡️ Show Intervention</button>
+        <button class="neu-btn" onclick="resetSim()">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- ─── Animated Risk Path ──────────────────────────────────── -->
+    <div class="neu-card risk-path-container mb-32">
+      <h3 class="mb-16">📊 Animated Risk Path</h3>
+      <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 24px;">
+        Watch how risk escalates progressively over time in a typical grooming conversation.
+      </p>
+      <svg class="risk-path-svg" viewBox="0 0 700 120" id="risk-path">
+        <!-- Background path -->
+        <path class="risk-path-bg" d="M20,100 C100,100 150,90 250,70 S400,35 500,25 S600,15 680,10" />
+        <!-- Animated glowing path -->
+        <defs>
+          <linearGradient id="riskGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6FCF97"/>
+            <stop offset="40%" stop-color="#F2C94C"/>
+            <stop offset="100%" stop-color="#EB5757"/>
+          </linearGradient>
+        </defs>
+        <path class="risk-path-main" id="risk-path-anim" d="M20,100 C100,100 150,90 250,70 S400,35 500,25 S600,15 680,10" stroke="url(#riskGrad)" />
+        <!-- Labels -->
+        <text x="20" y="118" style="font-size: 11px; fill: var(--text-secondary); font-family: Arial;">Safe</text>
+        <text x="320" y="85" style="font-size: 11px; fill: var(--text-secondary); font-family: Arial;">Warning Zone</text>
+        <text x="620" y="8" style="font-size: 11px; fill: var(--text-secondary); font-family: Arial;">High Risk</text>
+      </svg>
+    </div>
+
+    <!-- ─── Intervention Comparison ─────────────────────────────── -->
+    <div class="comparison-grid mb-32">
+      <div class="neu-card comparison-card" style="border-left: 4px solid var(--danger);">
+        <h3 class="text-danger">❌ No Action Taken</h3>
+        <div class="comparison-item">
+          <span class="comparison-icon">📈</span>
+          <span>Conversation continues to escalate without checks</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">🔒</span>
+          <span>Target becomes increasingly isolated from support network</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">😰</span>
+          <span>Psychological manipulation deepens over time</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">⚠️</span>
+          <span>Target may comply under pressure without awareness</span>
+        </div>
+        <div class="outcome-tag bg-danger-soft text-danger">High Risk Outcome</div>
+      </div>
+
+      <div class="comparison-vs">VS</div>
+
+      <div class="neu-card comparison-card" style="border-left: 4px solid var(--safe);">
+        <h3 class="text-safe">✅ Gentle Warning Sent</h3>
+        <div class="comparison-item">
+          <span class="comparison-icon">🛡️</span>
+          <span>Target receives a non-alarming safety nudge</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">💡</span>
+          <span>"This conversation pattern matches known grooming tactics"</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">🤖</span>
+          <span>AI counselor offers support and explains the concern</span>
+        </div>
+        <div class="comparison-item">
+          <span class="comparison-icon">👥</span>
+          <span>Resources and trusted adult options provided</span>
+        </div>
+        <div class="outcome-tag bg-safe-soft text-safe">Risk Mitigated</div>
+      </div>
+    </div>
+
+    <!-- ─── Educational Tooltips ────────────────────────────────── -->
+    <h2 class="mb-24">📚 Understanding the Phases</h2>
+    <div class="grid-3 mb-32">
+      <div class="neu-card edu-tooltip-card">
+        <h4>🎯 Phase 1 — Targeting</h4>
+        <p>Predators look for vulnerable individuals — those who seem lonely, seek attention, or lack adult supervision online.</p>
+        <span class="phase-tag bg-safe-soft text-safe">Low outward risk</span>
+      </div>
+
+      <div class="neu-card edu-tooltip-card">
+        <h4>🤝 Phase 2 — Trust Building</h4>
+        <p>Excessive compliments, gifts, shared "secrets" — creating a bond that feels special and exclusive to the target.</p>
+        <span class="phase-tag bg-safe-soft text-safe">Appears friendly</span>
+      </div>
+
+      <div class="neu-card edu-tooltip-card">
+        <h4>🔒 Phase 3 — Isolation</h4>
+        <p>The predator drives a wedge between the target and their support network: "Your parents wouldn't understand."</p>
+        <span class="phase-tag bg-warn-soft text-warn">Warning signs emerge</span>
+      </div>
+
+      <div class="neu-card edu-tooltip-card">
+        <h4>😰 Phase 4 — Desensitization</h4>
+        <p>Gradual introduction of inappropriate content, normalizing boundary violations through "jokes" or "tests."</p>
+        <span class="phase-tag bg-warn-soft text-warn">Boundaries tested</span>
+      </div>
+
+      <div class="neu-card edu-tooltip-card">
+        <h4>⚠️ Phase 5 — Exploitation</h4>
+        <p>Direct requests, threats ("I'll show everyone"), or emotional blackmail. The endgame of the grooming process.</p>
+        <span class="phase-tag bg-danger-soft text-danger">High risk</span>
+      </div>
+
+      <div class="neu-card edu-tooltip-card" style="border-left-color: var(--safe);">
+        <h4>🛡️ Safetalk.ai Detects All 5</h4>
+        <p>Our behavioral engine recognizes each phase and alerts early — ideally during Phase 2 or 3, before harm occurs.</p>
+        <span class="phase-tag bg-info-soft text-info">Early intervention</span>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <span class="lock-icon">🔒</span>
+      <span>No messages stored — all analysis processed locally</span>
+    </div>
+  </div>
+
+  <script>
+    let simStep = 0;
+    let simInterval;
+
+    function playSim() {
+      resetSim();
+      const dots = document.querySelectorAll('.sim-dot');
+      simStep = 0;
+      simInterval = setInterval(() => {
+        if (simStep >= dots.length) {
+          clearInterval(simInterval);
+          return;
+        }
+        dots[simStep].classList.add('active');
+        dots[simStep].style.transform = 'scale(1.15)';
+        simStep++;
+      }, 800);
+    }
+
+    function showIntervention() {
+      clearInterval(simInterval);
+      const dots = document.querySelectorAll('.sim-dot');
+      // Reset all after step 2
+      dots.forEach((dot, i) => {
+        if (i > 1) {
+          dot.style.transform = 'scale(0.8)';
+          dot.style.opacity = '0.4';
+        }
+      });
+      // Show intervention marker
+      const node3 = document.querySelectorAll('.sim-node')[2];
+      const existingMarker = node3.querySelector('.intervention-marker');
+      if (!existingMarker) {
+        const marker = document.createElement('div');
+        marker.className = 'intervention-marker';
+        marker.style.cssText = 'background: rgba(111,207,151,0.15); border: 2px solid var(--safe); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 12px; color: #2D6A4F; font-weight: 600; margin-top: 8px; animation: fade-in 0.5s ease;';
+        marker.textContent = '🛡️ Safetalk.ai intervenes here';
+        node3.appendChild(marker);
+      }
+    }
+
+    function resetSim() {
+      clearInterval(simInterval);
+      const dots = document.querySelectorAll('.sim-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.remove('active');
+        dot.style.transform = '';
+        dot.style.opacity = '';
+      });
+      // Remove intervention markers
+      document.querySelectorAll('.intervention-marker').forEach(el => el.remove());
+      simStep = 0;
+    }
+  </script>
+
+<script src="nav-bell.js"></script>
+</body>
+</html>

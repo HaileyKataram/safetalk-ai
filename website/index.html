@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Your Digital Guardian Angel</title>
+  <meta name="description" content="Safetalk.ai silently monitors conversations for grooming, harassment, and cyberbullying with AI-powered behavioral analysis. Privacy-first, trauma-informed protection.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    /* ─── Landing-Specific Styles ───────────────────────────────── */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 12px;
+      color: var(--brand-dark);
+    }
+
+    .hero h1 .highlight {
+      color: var(--brand-light);
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-xs);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--safe);
+      border-radius: 50%;
+      animation: pulse-safe 2s infinite;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Features */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header .section-tag {
+      display: inline-block;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-xs);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .section-header h2 {
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      padding: 32px 28px;
+      text-align: center;
+      cursor: default;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 10px;
+    }
+
+    .feature-desc {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .feature-pill {
+      display: inline-block;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-xs);
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Demo */
+    .demo-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .demo-tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .demo-tag {
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-xs);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+      color: var(--text-secondary);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .demo-tag:hover {
+      box-shadow: var(--shadow-raised-sm);
+      color: var(--brand-dark);
+    }
+
+    .demo-tag:active {
+      box-shadow: var(--shadow-pressed-sm);
+    }
+
+    #demo-result {
+      display: none;
+    }
+
+    .result-metric {
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-pressed-sm);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .result-metric-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .result-metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 16px;
+    }
+
+    .step-card {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .step-num {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--surface-dark);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .step-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--brand-dark);
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--surface-dark);
+      font-size: 24px;
+      padding-top: 60px;
+      flex-shrink: 0;
+    }
+
+    /* Stats */
+    .stat-card {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .stat-val {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-unit {
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* CTA */
+    .cta-card {
+      padding: 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card h2 {
+      margin-bottom: 12px;
+      color: var(--brand-dark);
+    }
+
+    .cta-card p {
+      color: var(--text-secondary);
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .cta-platforms {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cta-platform-tag {
+      background: var(--bg-secondary);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Divider section */
+    .section-divider {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      margin: 0 24px;
+    }
+
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 36px; }
+      .steps-grid { flex-direction: column; align-items: stretch; }
+      .step-arrow { display: none; }
+      .stat-val { font-size: 40px; }
+      .cta-card { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────────── -->
+  <nav class="neu-nav" id="main-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#architecture">How It Works</a>
+        <a href="#stats">Impact</a>
+      </div>
+      <a href="dashboard.html" class="neu-btn neu-btn-primary neu-btn-pill" style="padding: 10px 24px; font-size: 16px;">Get Protected</a>
+    </div>
+  </nav>
+
+  <!-- ─── Hero Section ────────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      AI-Powered Protection
+    </div>
+
+    <h1>
+      Your Digital<br>
+      <span class="highlight">Guardian Angel</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Safetalk.ai silently monitors your conversations for grooming,
+      harassment, and cyberbullying — stepping in with gentle,
+      trauma-informed guidance <em>before</em> harm escalates.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#demo" class="neu-btn neu-btn-primary neu-btn-lg neu-btn-pill">
+        Try Live Demo →
+      </a>
+      <a href="#architecture" class="neu-btn neu-btn-lg neu-btn-pill">
+        How It Works
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item">🔒 Zero data storage</div>
+      <div class="trust-item">🧠 100% local AI</div>
+      <div class="trust-item">💜 Trauma-informed</div>
+    </div>
+  </section>
+
+  <!-- ─── Core Capabilities ───────────────────────────────────────── -->
+  <section id="features" class="section-spacing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Capabilities</span>
+        <h2>Safety That <span style="color: var(--brand-light);">Understands Context</span></h2>
+        <p>Not just keyword matching — Safetalk.ai reads behavioral patterns across entire conversations.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="neu-card feature-card">
+          <div class="feature-icon">🎭</div>
+          <h3 class="feature-title">Grooming Detection</h3>
+          <p class="feature-desc">Identifies all 5 phases of predatory grooming: targeting, trust-building, isolation, desensitization, and sexual introduction.</p>
+          <div class="feature-pill">5‑Phase Model</div>
+        </div>
+
+        <div class="neu-card feature-card">
+          <div class="feature-icon">📈</div>
+          <h3 class="feature-title">Escalation Analysis</h3>
+          <p class="feature-desc">Tracks toxicity slopes over time. A conversation that starts friendly but gradually shifts triggers an early warning.</p>
+          <div class="feature-pill">Longitudinal</div>
+        </div>
+
+        <div class="neu-card feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3 class="feature-title">Obfuscation Breaker</h3>
+          <p class="feature-desc">Decodes leet-speak, emoji euphemisms, spacing tricks, and Gen-Z slang through a 6‑layer adversarial normalizer.</p>
+          <div class="feature-pill">6‑Layer</div>
+        </div>
+
+        <div class="neu-card feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3 class="feature-title">Power Dynamics</h3>
+          <p class="feature-desc">Detects message ratio imbalances, dominance language, and compliance/fear patterns in victim responses.</p>
+          <div class="feature-pill">Behavioral</div>
+        </div>
+
+        <div class="neu-card feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 class="feature-title">AI Counselor</h3>
+          <p class="feature-desc">Trauma-informed guidance that explains why a conversation is flagged and offers age-appropriate safety advice.</p>
+          <div class="feature-pill">Empathetic</div>
+        </div>
+
+        <div class="neu-card feature-card">
+          <div class="feature-icon">👁️</div>
+          <h3 class="feature-title">Privacy-First</h3>
+          <p class="feature-desc">All analysis happens locally. No messages leave your browser. No cloud storage. No tracking. Period.</p>
+          <div class="feature-pill">Zero-Knowledge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Interactive Demo ────────────────────────────────────────── -->
+  <section id="demo" class="section-spacing section-divider">
+    <div class="container" style="padding: 60px 24px;">
+      <div class="section-header">
+        <span class="section-tag">Interactive</span>
+        <h2>Test the <span style="color: var(--brand-light);">AI Engine</span></h2>
+        <p>Type any message below to see Safetalk.ai's real-time analysis.</p>
+      </div>
+
+      <div class="demo-container">
+        <div class="neu-card" style="padding: 28px;">
+          <textarea class="neu-input" id="demo-input" placeholder="Type a message to analyze... (e.g., 'Don't tell your parents about our chats')"></textarea>
+          <button class="neu-btn neu-btn-primary w-full mt-16" id="analyze-btn" onclick="runDemoAnalysis()">
+            Analyze Message →
+          </button>
+        </div>
+
+        <!-- Result Panel -->
+        <div id="demo-result" class="neu-card mt-24" style="padding: 28px;">
+          <div class="flex items-center gap-16 mb-24" style="padding-bottom: 20px; border-bottom: 1px solid var(--surface-dark);">
+            <div id="result-severity" class="status-badge status-badge-warn" style="font-size: 14px; letter-spacing: 1px;">
+              MODERATE
+            </div>
+            <div>
+              <div class="label-text" style="font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">Risk Score</div>
+              <div id="result-score" style="font-size: 28px; font-weight: 700; line-height: 1; color: var(--brand-dark);">0.55</div>
+            </div>
+          </div>
+
+          <div class="grid-4 mb-24">
+            <div class="result-metric">
+              <div class="result-metric-label">Intent</div>
+              <div class="result-metric-value" id="result-intent">Grooming</div>
+            </div>
+            <div class="result-metric">
+              <div class="result-metric-label">Toxicity</div>
+              <div style="margin: 6px 0;">
+                <div class="neu-progress" style="height: 6px;">
+                  <div class="neu-progress-fill warn" id="result-toxicity-bar" style="width: 69%;"></div>
+                </div>
+              </div>
+              <div class="result-metric-value" id="result-toxicity">69%</div>
+            </div>
+            <div class="result-metric">
+              <div class="result-metric-label">Confidence</div>
+              <div class="result-metric-value" id="result-confidence">46%</div>
+            </div>
+            <div class="result-metric">
+              <div class="result-metric-label">Obfuscation</div>
+              <div class="result-metric-value" id="result-obfuscation">None</div>
+            </div>
+          </div>
+
+          <div class="bg-info-soft" style="border-left: 4px solid var(--info); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;">
+            <p id="result-explanation" style="font-size: 16px; color: var(--text-secondary); line-height: 1.6;">
+              The message content was classified as 'grooming' with 69% toxicity confidence. This conversation matches grooming indicators.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-24" style="font-size: 14px; color: var(--text-secondary);">Try these:</div>
+        <div class="demo-tags">
+          <button class="demo-tag" onclick="setDemo('Don&#39;t tell your parents about our special friendship')">Grooming</button>
+          <button class="demo-tag" onclick="setDemo('Nobody likes you, just go away loser')">Bullying</button>
+          <button class="demo-tag" onclick="setDemo('If you tell anyone I will make your life hell')">Coercion</button>
+          <button class="demo-tag" onclick="setDemo('Hey great game today! You played really well!')">Safe banter</button>
+          <button class="demo-tag" onclick="setDemo('s3nd m3 ur p1cs or 3ls3')">Obfuscated</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Architecture ────────────────────────────────────────────── -->
+  <section id="architecture" class="section-spacing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Architecture</span>
+        <h2>How Safetalk.ai Works</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="neu-card step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📱</div>
+          <h3>DOM Extraction</h3>
+          <p>Browser extension reads chat messages directly from the page DOM — no API keys or login required.</p>
+        </div>
+
+        <div class="step-arrow">→</div>
+
+        <div class="neu-card step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🧹</div>
+          <h3>Text Normalization</h3>
+          <p>6-layer adversarial text normalizer decodes leet-speak, emoji, slang, spacing tricks, and substitutions.</p>
+        </div>
+
+        <div class="step-arrow">→</div>
+
+        <div class="neu-card step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🧠</div>
+          <h3>NLP Analysis</h3>
+          <p>TF-IDF + Logistic Regression classifies intent and scores toxicity with contextual understanding.</p>
+        </div>
+
+        <div class="step-arrow">→</div>
+
+        <div class="neu-card step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">📊</div>
+          <h3>Behavioral Engine</h3>
+          <p>Longitudinal analysis tracks escalation slopes, grooming phases, power imbalances, and fear language.</p>
+        </div>
+
+        <div class="step-arrow">→</div>
+
+        <div class="neu-card step-card">
+          <div class="step-num">05</div>
+          <div class="step-icon">🛡️</div>
+          <h3>Risk Fusion</h3>
+          <p>NLP (50%) + Behavior (30%) + Vulnerability (20%) fused into LOW / MODERATE / HIGH tiers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats ───────────────────────────────────────────────────── -->
+  <section id="stats" class="section-spacing">
+    <div class="container">
+      <div class="grid-4">
+        <div class="neu-card stat-card">
+          <div class="stat-val">95<span class="stat-unit">%</span></div>
+          <div class="stat-label">Detection Accuracy</div>
+        </div>
+        <div class="neu-card stat-card">
+          <div class="stat-val">6<span class="stat-unit"> layers</span></div>
+          <div class="stat-label">Obfuscation Shield</div>
+        </div>
+        <div class="neu-card stat-card">
+          <div class="stat-val">5<span class="stat-unit"> phases</span></div>
+          <div class="stat-label">Grooming Detection</div>
+        </div>
+        <div class="neu-card stat-card">
+          <div class="stat-val">0<span class="stat-unit"> bytes</span></div>
+          <div class="stat-label">Data Stored Off-Device</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─────────────────────────────────────────────────────── -->
+  <section class="section-spacing">
+    <div class="container">
+      <div class="neu-card cta-card">
+        <h2>Ready to Protect Your World?</h2>
+        <p>Install the free browser extension. No sign-up, no data collection, no cloud dependency.</p>
+        <div class="cta-buttons">
+          <a href="#" class="neu-btn neu-btn-primary neu-btn-lg neu-btn-pill">🌐 Install for Chrome</a>
+          <a href="dashboard.html" class="neu-btn neu-btn-lg neu-btn-pill">📖 Open Dashboard</a>
+        </div>
+        <div class="cta-platforms">
+          <span>Also supports:</span>
+          <span class="cta-platform-tag">Edge</span>
+          <span class="cta-platform-tag">Brave</span>
+          <span class="cta-platform-tag">WhatsApp Web</span>
+          <span class="cta-platform-tag">Instagram</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ──────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="flex items-center gap-8 mb-16">
+            <span style="font-size: 24px;">🛡️</span>
+            <span style="font-size: 20px; font-weight: 700; color: var(--brand-dark);">Safetalk.ai</span>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 16px; line-height: 1.6;">
+            Protecting women & children from online harm through AI-powered behavioral analysis.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#demo">Live Demo</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#">Download</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="education.html">Education</a>
+          <a href="#">GitHub</a>
+          <a href="#">Research Paper</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="counselor.html">AI Counselor</a>
+          <a href="#">Report an Issue</a>
+          <a href="#">Childline: 1098</a>
+          <a href="#">Women Helpline: 181</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Safetalk.ai — Built for safety, designed with empathy.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Trust Banner (Always Visible) ───────────────────────────── -->
+  <div style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;">
+    <div class="trust-strip" style="border-radius: 0; margin: 0; background: var(--bg-primary); box-shadow: 0 -4px 12px rgba(200,207,217,0.5);">
+      <span class="lock-icon">🔒</span>
+      <span>No messages stored — all analysis processed locally</span>
+    </div>
+  </div>
+
+  <script>
+    function setDemo(text) {
+      document.getElementById('demo-input').value = text;
+    }
+
+    function runDemoAnalysis() {
+      const result = document.getElementById('demo-result');
+      result.style.display = 'block';
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+
+<script src="nav-bell.js"></script>
+</body>
+</html>

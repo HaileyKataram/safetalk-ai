@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Education & Resources</title>
+  <meta name="description" content="Safetalk.ai Education Hub — learn to recognize online grooming, cyberbullying, manipulation tactics, and find emergency support resources.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    /* ─── Education-Specific ────────────────────────────────────── */
+    .edu-hero {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .edu-card {
+      padding: 32px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 10px 10px 20px #C8CFD9, -10px -10px 20px #FFFFFF;
+    }
+
+    .edu-card-icon {
+      font-size: 44px;
+      margin-bottom: 16px;
+    }
+
+    .edu-card h3 {
+      font-size: 20px;
+      color: var(--brand-dark);
+      margin-bottom: 10px;
+    }
+
+    .edu-card p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .edu-tags {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Emergency Resources */
+    .emergency-section {
+      margin-top: 64px;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .emergency-card {
+      padding: 24px;
+      text-align: center;
+      border-left: 4px solid var(--danger);
+    }
+
+    .emergency-card h4 {
+      color: var(--brand-dark);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .emergency-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .emergency-phone {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    /* Quick Guide Section */
+    .guide-card {
+      padding: 28px;
+      border-left: 4px solid var(--info);
+    }
+
+    .guide-card h3 {
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--surface-dark);
+    }
+
+    .guide-item:last-child {
+      border-bottom: none;
+    }
+
+    .guide-item-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guide-item-text {
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .guide-item-text strong {
+      color: var(--brand-dark);
+    }
+
+    @media (max-width: 900px) {
+      .emergency-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .emergency-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────────── -->
+  <nav class="neu-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk-insight.html">Risk Insight</a>
+        <a href="counselor.html">AI Counselor</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="education.html" class="active">Education</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-bell">🔔</div>
+        <a href="profile.html" class="nav-avatar" style="text-decoration:none;">ST</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <div class="edu-hero">
+      <h1>📚 Online Safety Education</h1>
+      <p style="color: var(--text-secondary); font-size: 18px; max-width: 620px; margin: 0 auto;">
+        Learn to recognize, prevent, and respond to online harassment, cyberbullying, and digital threats.
+      </p>
+    </div>
+
+    <!-- ─── Topic Cards ────────────────────────────────────────────── -->
+    <div class="grid-3 mb-32">
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">🎭</div>
+        <h3>Understanding Grooming</h3>
+        <p>Learn how predators build trust and manipulate victims online, and how to recognize the warning signs.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Warning Signs</span>
+          <span class="neu-tag">Prevention</span>
+          <span class="neu-tag">Children</span>
+        </div>
+      </div>
+
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">💔</div>
+        <h3>Cyberbullying</h3>
+        <p>Understand different forms of online bullying, its impacts, and strategies for dealing with it safely.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Types</span>
+          <span class="neu-tag">Effects</span>
+          <span class="neu-tag">Response</span>
+        </div>
+      </div>
+
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">🧩</div>
+        <h3>Emotional Manipulation</h3>
+        <p>Recognize gaslighting, guilt-tripping, love bombing, and other manipulation tactics in conversations.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Tactics</span>
+          <span class="neu-tag">Red Flags</span>
+          <span class="neu-tag">Boundaries</span>
+        </div>
+      </div>
+
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">🔒</div>
+        <h3>Digital Privacy</h3>
+        <p>Protect your personal information and maintain privacy across social media platforms and messaging apps.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Settings</span>
+          <span class="neu-tag">Data</span>
+          <span class="neu-tag">Safety</span>
+        </div>
+      </div>
+
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">🚧</div>
+        <h3>Setting Boundaries</h3>
+        <p>Learn to establish and communicate healthy boundaries in online interactions with anyone.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Communication</span>
+          <span class="neu-tag">Assertiveness</span>
+          <span class="neu-tag">Self-care</span>
+        </div>
+      </div>
+
+      <div class="neu-card edu-card">
+        <div class="edu-card-icon">🤝</div>
+        <h3>Getting Help</h3>
+        <p>Know when and how to seek help, report incidents, and find trusted support resources near you.</p>
+        <div class="edu-tags">
+          <span class="neu-tag">Resources</span>
+          <span class="neu-tag">Reporting</span>
+          <span class="neu-tag">Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Quick Safety Guide ──────────────────────────────────── -->
+    <div class="grid-2 mb-32">
+      <div class="neu-card guide-card">
+        <h3>🚩 Red Flags to Watch For</h3>
+        <div class="guide-item">
+          <span class="guide-item-icon">⚠️</span>
+          <div class="guide-item-text">
+            <strong>Excessive flattery:</strong> "You're so mature for your age" — a common trust-building tactic.
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">⚠️</span>
+          <div class="guide-item-text">
+            <strong>Secrecy requests:</strong> "This is just between us" or "Your parents wouldn't understand."
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">⚠️</span>
+          <div class="guide-item-text">
+            <strong>Gift-giving:</strong> Unsolicited gifts, money, or game credits designed to create obligation.
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">⚠️</span>
+          <div class="guide-item-text">
+            <strong>Rapid intimacy:</strong> Pushing for personal details, photos, or video calls very quickly.
+          </div>
+        </div>
+      </div>
+
+      <div class="neu-card guide-card" style="border-left-color: var(--safe);">
+        <h3>✅ What You Can Do</h3>
+        <div class="guide-item">
+          <span class="guide-item-icon">💡</span>
+          <div class="guide-item-text">
+            <strong>Trust your instincts:</strong> If something feels wrong, it probably is. Your feelings are valid.
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">💡</span>
+          <div class="guide-item-text">
+            <strong>Tell a trusted adult:</strong> A parent, teacher, or counselor can help without judging you.
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">💡</span>
+          <div class="guide-item-text">
+            <strong>Save evidence:</strong> Screenshot conversations before blocking — they can be important later.
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-item-icon">💡</span>
+          <div class="guide-item-text">
+            <strong>Block and report:</strong> You have the right to end any conversation that makes you uncomfortable.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Emergency Resources ─────────────────────────────────── -->
+    <div class="emergency-section">
+      <h2 class="mb-24">🆘 Emergency Resources</h2>
+      <div class="emergency-grid">
+        <div class="neu-card emergency-card">
+          <h4>Childline India</h4>
+          <p>24/7 helpline for children in distress</p>
+          <div class="emergency-phone">1098</div>
+        </div>
+        <div class="neu-card emergency-card">
+          <h4>Women Helpline</h4>
+          <p>National Commission for Women</p>
+          <div class="emergency-phone">181</div>
+        </div>
+        <div class="neu-card emergency-card">
+          <h4>Cyber Crime</h4>
+          <p>National Cyber Crime Reporting Portal</p>
+          <div class="emergency-phone">1930</div>
+        </div>
+        <div class="neu-card emergency-card">
+          <h4>Crisis Text Line</h4>
+          <p>24/7 support via text message</p>
+          <div class="emergency-phone">Text HOME to 741741</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip mt-48">
+      <span class="lock-icon">🔒</span>
+      <span>No messages stored — all analysis processed locally</span>
+    </div>
+  </div>
+
+<script src="nav-bell.js"></script>
+</body>
+</html>

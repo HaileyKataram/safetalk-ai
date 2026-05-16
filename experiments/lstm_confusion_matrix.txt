@@ -1,0 +1,11 @@
+LSTM — Confusion Matrix
+==================================================
+
+Predicted→  ambiguou    benign  bullying  coercion  grooming  sextorti
+----------------------------------------------------------------------
+ambiguous          0         3         0         0         1         0
+benign             0      2706         5         3        25         7
+bullying           0         3       339         0         0         1
+coercion           0         1         0       466         1         0
+grooming           0         3         1         0        10         1
+sextortion         0         2         0         2         0         1

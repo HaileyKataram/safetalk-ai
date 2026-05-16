@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — Risk Insight</title>
+  <meta name="description" content="Safetalk.ai Risk Insight Dashboard — transparent, human-readable AI decisions with risk breakdowns and conversation timelines.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    /* ─── Risk Insight Specific ─────────────────────────────────── */
+    .risk-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .risk-factor-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .risk-factor-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .risk-factor-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 8px;
+    }
+
+    .risk-factor-score {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .risk-factor-bar {
+      margin-top: 8px;
+    }
+
+    /* Timeline */
+    .timeline-container {
+      padding: 32px;
+      overflow-x: auto;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-width: 700px;
+      position: relative;
+    }
+
+    .timeline-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      box-shadow: var(--shadow-raised-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .timeline-dot.safe { box-shadow: var(--shadow-raised-xs), var(--glow-safe); }
+    .timeline-dot.warn { box-shadow: var(--shadow-raised-xs), var(--glow-warn); }
+    .timeline-dot.danger { box-shadow: var(--shadow-raised-xs), var(--glow-danger); }
+
+    .timeline-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 100px;
+    }
+
+    .timeline-time {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .timeline-line {
+      position: absolute;
+      top: 14px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      border-radius: 2px;
+      z-index: 1;
+    }
+
+    /* Why Panel */
+    .why-panel {
+      padding: 32px;
+      border-left: 5px solid var(--info);
+    }
+
+    .why-panel h3 {
+      margin-bottom: 16px;
+      color: var(--brand-dark);
+    }
+
+    .why-reason {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--surface-dark);
+    }
+
+    .why-reason:last-child {
+      border-bottom: none;
+    }
+
+    .why-reason-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-reason-text {
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .why-reason-text strong {
+      color: var(--brand-dark);
+    }
+
+    /* Trend Chart */
+    .trend-chart-svg {
+      width: 100%;
+      height: 220px;
+    }
+
+    .trend-line {
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .trend-area {
+      opacity: 0.15;
+    }
+
+    .trend-dot {
+      r: 4;
+      fill: var(--bg-primary);
+      stroke-width: 2;
+    }
+
+    .trend-label {
+      font-size: 11px;
+      fill: var(--text-secondary);
+      font-family: Arial, sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      .risk-cards { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navigation ──────────────────────────────────────────────── -->
+  <nav class="neu-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk-insight.html" class="active">Risk Insight</a>
+        <a href="counselor.html">AI Counselor</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="education.html">Education</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-bell">🔔</div>
+        <a href="profile.html" class="nav-avatar" style="text-decoration:none;">ST</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <div class="page-header">
+      <h1>🔍 Risk Insight</h1>
+      <p>Transparent AI decisions — understand why alerts are triggered.</p>
+    </div>
+
+    <!-- ─── Risk Factor Cards (Inset Neumorphic) ────────────────── -->
+    <div class="risk-cards">
+      <div class="neu-card-pressed risk-factor-card">
+        <div class="risk-factor-icon">📝</div>
+        <div class="risk-factor-title">Linguistic Toxicity</div>
+        <div class="risk-factor-score text-warn">0.42</div>
+        <div class="risk-factor-bar">
+          <div class="neu-progress">
+            <div class="neu-progress-fill warn" style="width: 42%;"></div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Language pattern analysis</p>
+      </div>
+
+      <div class="neu-card-pressed risk-factor-card">
+        <div class="risk-factor-icon">📈</div>
+        <div class="risk-factor-title">Escalation Speed</div>
+        <div class="risk-factor-score text-danger">0.68</div>
+        <div class="risk-factor-bar">
+          <div class="neu-progress">
+            <div class="neu-progress-fill danger" style="width: 68%;"></div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Rate of tone shift</p>
+      </div>
+
+      <div class="neu-card-pressed risk-factor-card">
+        <div class="risk-factor-icon">⚖️</div>
+        <div class="risk-factor-title">Power Imbalance</div>
+        <div class="risk-factor-score text-warn">0.55</div>
+        <div class="risk-factor-bar">
+          <div class="neu-progress">
+            <div class="neu-progress-fill warn" style="width: 55%;"></div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Dominance vs. compliance</p>
+      </div>
+
+      <div class="neu-card-pressed risk-factor-card">
+        <div class="risk-factor-icon">🛡️</div>
+        <div class="risk-factor-title">Vulnerability Context</div>
+        <div class="risk-factor-score text-safe">0.20</div>
+        <div class="risk-factor-bar">
+          <div class="neu-progress">
+            <div class="neu-progress-fill safe" style="width: 20%;"></div>
+          </div>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">Age & context factors</p>
+      </div>
+    </div>
+
+    <!-- ─── Conversation Timeline ───────────────────────────────── -->
+    <div class="neu-card timeline-container mb-32">
+      <h3 class="mb-24">Conversation Timeline</h3>
+      <div style="position: relative;">
+        <!-- Gradient line -->
+        <div class="timeline-line" style="background: linear-gradient(to right, var(--safe), var(--safe), var(--warn), var(--warn), var(--danger), var(--danger));"></div>
+        <div class="timeline">
+          <div class="timeline-node">
+            <div class="timeline-time">10:02 AM</div>
+            <div class="timeline-dot safe">🟢</div>
+            <div class="timeline-label">Greeting<br><small>Normal tone</small></div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-time">10:15 AM</div>
+            <div class="timeline-dot safe">🟢</div>
+            <div class="timeline-label">Casual chat<br><small>Building rapport</small></div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-time">10:28 AM</div>
+            <div class="timeline-dot warn">🟡</div>
+            <div class="timeline-label">Personal questions<br><small>Probing boundaries</small></div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-time">10:45 AM</div>
+            <div class="timeline-dot warn">🟡</div>
+            <div class="timeline-label">Isolation language<br><small>"Don't tell anyone"</small></div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-time">11:02 AM</div>
+            <div class="timeline-dot danger">🔴</div>
+            <div class="timeline-label">Escalation<br><small>Pressure detected</small></div>
+          </div>
+          <div class="timeline-node">
+            <div class="timeline-time">11:15 AM</div>
+            <div class="timeline-dot danger animate-pulse-danger">🔴</div>
+            <div class="timeline-label">High risk<br><small>Alert triggered</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Why Am I Seeing This? ───────────────────────────────── -->
+    <div class="grid-main mb-32">
+      <div class="neu-card why-panel">
+        <h3>❓ Why Am I Seeing This?</h3>
+        <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 20px;">
+          Here's a plain-language explanation of why this conversation was flagged:
+        </p>
+
+        <div class="why-reason">
+          <span class="why-reason-icon">🔍</span>
+          <div class="why-reason-text">
+            <strong>Isolation language detected:</strong> The phrase "don't tell your parents" is a documented grooming tactic used to isolate the target from protective adults.
+          </div>
+        </div>
+
+        <div class="why-reason">
+          <span class="why-reason-icon">📈</span>
+          <div class="why-reason-text">
+            <strong>Rapid escalation:</strong> The conversation moved from casual greetings to personal boundary-crossing questions within 25 minutes — faster than typical peer conversations.
+          </div>
+        </div>
+
+        <div class="why-reason">
+          <span class="why-reason-icon">⚖️</span>
+          <div class="why-reason-text">
+            <strong>Power imbalance detected:</strong> One participant sends 3x more messages and uses directive language ("you should", "you need to"), suggesting dominance behavior.
+          </div>
+        </div>
+
+        <div class="why-reason">
+          <span class="why-reason-icon">🎭</span>
+          <div class="why-reason-text">
+            <strong>Pattern match — Grooming Phase 3 (Isolation):</strong> This conversation matches documented grooming patterns in the isolation phase, where the predator attempts to separate the target from their support network.
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend Graph -->
+      <div class="neu-card" style="padding: 24px;">
+        <h3 class="mb-16" style="font-size: 18px;">Risk Trend</h3>
+        <svg class="trend-chart-svg" viewBox="0 0 300 220">
+          <defs>
+            <linearGradient id="trendGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EB5757" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#6FCF97" stop-opacity="0.05"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="30" y1="20" x2="280" y2="20" stroke="#D6DCE6" stroke-width="0.5"/>
+          <line x1="30" y1="60" x2="280" y2="60" stroke="#D6DCE6" stroke-width="0.5"/>
+          <line x1="30" y1="100" x2="280" y2="100" stroke="#D6DCE6" stroke-width="0.5"/>
+          <line x1="30" y1="140" x2="280" y2="140" stroke="#D6DCE6" stroke-width="0.5"/>
+          <line x1="30" y1="180" x2="280" y2="180" stroke="#D6DCE6" stroke-width="0.5"/>
+          <!-- Labels -->
+          <text x="25" y="24" class="trend-label" text-anchor="end">1.0</text>
+          <text x="25" y="64" class="trend-label" text-anchor="end">0.8</text>
+          <text x="25" y="104" class="trend-label" text-anchor="end">0.5</text>
+          <text x="25" y="144" class="trend-label" text-anchor="end">0.3</text>
+          <text x="25" y="184" class="trend-label" text-anchor="end">0.0</text>
+          <!-- Area -->
+          <path class="trend-area" d="M50,170 L90,160 L130,145 L170,120 L210,80 L250,50 L250,180 L50,180 Z" fill="url(#trendGrad)"/>
+          <!-- Line -->
+          <path class="trend-line" d="M50,170 L90,160 L130,145 L170,120 L210,80 L250,50" stroke="var(--danger)" />
+          <!-- Dots -->
+          <circle class="trend-dot" cx="50" cy="170" stroke="var(--safe)"/>
+          <circle class="trend-dot" cx="90" cy="160" stroke="var(--safe)"/>
+          <circle class="trend-dot" cx="130" cy="145" stroke="var(--warn)"/>
+          <circle class="trend-dot" cx="170" cy="120" stroke="var(--warn)"/>
+          <circle class="trend-dot" cx="210" cy="80" stroke="var(--danger)"/>
+          <circle class="trend-dot" cx="250" cy="50" stroke="var(--danger)"/>
+          <!-- X labels -->
+          <text x="50" y="198" class="trend-label" text-anchor="middle">10:00</text>
+          <text x="110" y="198" class="trend-label" text-anchor="middle">10:15</text>
+          <text x="170" y="198" class="trend-label" text-anchor="middle">10:30</text>
+          <text x="230" y="198" class="trend-label" text-anchor="middle">10:45</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <span class="lock-icon">🔒</span>
+      <span>No messages stored — all analysis processed locally</span>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Try API first, fallback to localStorage
+      let riskData = null;
+      try {
+        const resp = await fetch('http://localhost:5000/api/session/latest');
+        if (resp.ok) {
+          const apiData = await resp.json();
+          // Merge API behavioral data with locally stored NLP data
+          const localData = JSON.parse(localStorage.getItem('safetalk_last_risk') || '{}');
+          riskData = {
+            risk: apiData.risk || localData.risk || {},
+            nlp: localData.nlp || {},
+            behavior: apiData.behavior || localData.behavior || {},
+          };
+        }
+      } catch(e) { /* fallback below */ }
+
+      if (!riskData) {
+        const stored = localStorage.getItem('safetalk_last_risk');
+        if (stored) {
+          try { riskData = JSON.parse(stored); } catch(e) { return; }
+        }
+      }
+
+      if (riskData) renderRiskInsight(riskData);
+    });
+
+    function renderRiskInsight(data) {
+      const risk = data.risk || {};
+      const nlp = data.nlp || {};
+      const behavior = data.behavior || {};
+
+      const cards = document.querySelectorAll('.risk-factor-card');
+
+      // Card 1: Linguistic Toxicity
+      if (cards[0]) {
+        const tox = (nlp.toxicity_score || 0).toFixed(2);
+        cards[0].querySelector('.risk-factor-score').textContent = tox;
+        const fill = cards[0].querySelector('.neu-progress-fill');
+        if (fill) fill.style.width = `${Math.max(3, tox * 100)}%`;
+      }
+
+      // Card 2: Escalation Rate
+      if (cards[1]) {
+        const slope = Math.abs(behavior.escalation?.slope || 0);
+        const escScore = Math.min(1, slope * 5).toFixed(2);
+        cards[1].querySelector('.risk-factor-score').textContent = escScore;
+        const fill = cards[1].querySelector('.neu-progress-fill');
+        if (fill) fill.style.width = `${Math.max(3, escScore * 100)}%`;
+      }
+
+      // Card 3: Power Imbalance / Intent
+      if (cards[2]) {
+        const powerScore = (behavior.power_dynamics?.score || nlp.confidence || 0.2).toFixed(2);
+        cards[2].querySelector('.risk-factor-score').textContent = powerScore;
+        const fill = cards[2].querySelector('.neu-progress-fill');
+        if (fill) fill.style.width = `${Math.max(3, powerScore * 100)}%`;
+      }
+
+      // Card 4: Age Gap Indicators
+      if (cards[3]) {
+        const ageGapDetected = behavior.age_gap?.detected || false;
+        cards[3].querySelector('.risk-factor-score').textContent = ageGapDetected ? '0.70' : '0.10';
+        const fill = cards[3].querySelector('.neu-progress-fill');
+        if (fill) fill.style.width = ageGapDetected ? '70%' : '10%';
+      }
+
+      // Why Am I Seeing This? panel
+      const explanation = risk.explanation || (typeof risk === 'object' && risk.level ? `Risk level: ${risk.level}` : 'Analysis complete based on the latest messages.');
+      const whyPanel = document.querySelector('.why-panel');
+      if (whyPanel) {
+        let html = `<h3>❓ Why Am I Seeing This?</h3>
+          <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 20px;">
+            Here's a plain-language explanation of why this conversation was flagged:
+          </p>`;
+
+        // Build reasons from multiple signals
+        const reasons = [];
+        if (nlp.toxicity_score > 0.3) reasons.push(`Linguistic analysis detected elevated toxicity (${(nlp.toxicity_score).toFixed(2)}).`);
+        if (nlp.intent && nlp.intent !== 'benign') reasons.push(`Message intent classified as "${nlp.intent}" with ${((nlp.confidence || 0) * 100).toFixed(0)}% confidence.`);
+        if (behavior.grooming?.detected) reasons.push(`Grooming pattern detected — currently in "${behavior.grooming.current_phase}" phase.`);
+        if (behavior.escalation?.trend === 'increasing') reasons.push('Conversation toxicity is escalating over time.');
+        if (behavior.fear?.fear_detected) reasons.push('Fear markers detected in recent messages.');
+        if (behavior.dominance?.dominance_detected) reasons.push('Dominance and control patterns identified.');
+        if (reasons.length === 0) reasons.push(explanation);
+
+        reasons.forEach(reason => {
+          html += `<div class="why-reason">
+            <span class="why-reason-icon">🔍</span>
+            <div class="why-reason-text">${reason}</div>
+          </div>`;
+        });
+
+        whyPanel.innerHTML = html;
+      }
+    }
+  </script>
+<script src="nav-bell.js"></script>
+</body>
+</html>

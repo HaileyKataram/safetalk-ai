@@ -1,0 +1,53 @@
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Models (trained artifacts — large binary files)
+models/*.pkl
+models/*.pt
+models/bert_finetuned/
+models/bert_training_output/
+*.safetensors
+
+# Feedback data
+feedback/
+
+# Training logs (root-level)
+bert_*.txt
+*.log
+
+# IDE and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.gemini/
+
+# OS files
+Thumbs.db
+.DS_Store
+.DS_Store?
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Test artifacts
+feedback_test/
+sessions_data.json

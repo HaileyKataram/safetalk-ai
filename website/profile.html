@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safetalk.ai — My Profile</title>
+  <meta name="description" content="Safetalk.ai Profile — manage your display name, age group, language, and personalization preferences.">
+  <link rel="stylesheet" href="neumorphic.css">
+  <style>
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 32px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      text-align: center;
+      padding: 40px 32px;
+    }
+
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(86, 204, 242, 0.2), rgba(111, 207, 151, 0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 20px;
+      box-shadow: var(--shadow-raised);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-display-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .profile-tagline {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .profile-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .profile-stat {
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .profile-stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .profile-stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Form Sections */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-group .form-hint {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-pressed-sm);
+      font-size: 16px;
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .form-group select:focus {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Safety Score Ring */
+    .safety-score-card {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .safety-ring-container {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+
+    .safety-ring-container svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .safety-ring-bg {
+      fill: none;
+      stroke: var(--bg-secondary);
+      stroke-width: 10;
+    }
+
+    .safety-ring-fill {
+      fill: none;
+      stroke: var(--safe);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 339.29;
+      stroke-dashoffset: 33.93;
+      transition: stroke-dashoffset 1s ease, stroke 0.5s ease;
+    }
+
+    .safety-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .safety-score-number {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .safety-score-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 1px;
+    }
+
+    /* Quick Actions */
+    .quick-action {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .quick-action:hover {
+      box-shadow: var(--shadow-raised);
+      transform: translateY(-1px);
+    }
+
+    .quick-action-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .quick-action-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .quick-action-text p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 900px) {
+      .profile-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neu-nav">
+    <div class="neu-nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">🛡️</span>
+        <span class="brand-name">Safetalk.ai</span>
+      </a>
+      <div class="neu-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="risk-insight.html">Risk Insight</a>
+        <a href="counselor.html">AI Counselor</a>
+        <a href="simulation.html">Simulation</a>
+        <a href="education.html">Education</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-bell">🔔</div>
+        <a href="profile.html" class="nav-avatar" style="text-decoration:none;">ST</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <div class="page-header">
+      <h1>👤 My Profile</h1>
+      <p>Manage your identity and personalization preferences.</p>
+    </div>
+
+    <div class="profile-layout">
+      <!-- Left Sidebar — Profile Card -->
+      <div class="flex flex-col gap-24">
+        <div class="neu-card profile-card">
+          <div class="profile-avatar" id="profileAvatar">🧑</div>
+          <div class="profile-display-name" id="displayNamePreview">SafeTalk User</div>
+          <div class="profile-tagline">Protected since today</div>
+
+          <div class="profile-stat-grid">
+            <div class="neu-card-sm profile-stat">
+              <div class="profile-stat-value" id="profileStatMessages">0</div>
+              <div class="profile-stat-label">Analyzed</div>
+            </div>
+            <div class="neu-card-sm profile-stat">
+              <div class="profile-stat-value" id="profileStatAlerts">0</div>
+              <div class="profile-stat-label">Alerts</div>
+            </div>
+            <div class="neu-card-sm profile-stat">
+              <div class="profile-stat-value" id="profileStatSessions">0</div>
+              <div class="profile-stat-label">Sessions</div>
+            </div>
+            <div class="neu-card-sm profile-stat">
+              <div class="profile-stat-value" id="profileStatSafeScore">90</div>
+              <div class="profile-stat-label">Safety %</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Safety Score -->
+        <div class="neu-card safety-score-card">
+          <h3 style="margin-bottom: 16px;">Overall Safety Score</h3>
+          <div class="safety-ring-container">
+            <svg viewBox="0 0 120 120">
+              <circle class="safety-ring-bg" cx="60" cy="60" r="54" />
+              <circle class="safety-ring-fill" id="safetyRingFill" cx="60" cy="60" r="54" />
+            </svg>
+            <div class="safety-ring-center">
+              <div class="safety-score-number" id="safetyScoreNumber">90</div>
+              <div class="safety-score-label">SCORE</div>
+            </div>
+          </div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 12px;">
+            Based on your conversation monitoring history
+          </p>
+        </div>
+      </div>
+
+      <!-- Right — Profile Form & Actions -->
+      <div class="flex flex-col gap-24">
+        <!-- Personal Info -->
+        <div class="neu-card" style="padding: 32px;">
+          <h3 style="margin-bottom: 24px;">Personal Information</h3>
+
+          <div class="form-group">
+            <label for="displayName">Display Name</label>
+            <input type="text" class="neu-input" id="displayName" placeholder="Enter your display name" value="" style="width: 100%;">
+            <p class="form-hint">This is only stored locally on your device. Never shared.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="ageGroup">Age Group</label>
+            <select id="ageGroup">
+              <option value="under-13">Under 13</option>
+              <option value="13-15">13 – 15</option>
+              <option value="16-17" selected>16 – 17</option>
+              <option value="18-plus">18+</option>
+              <option value="parent">Parent / Guardian</option>
+            </select>
+            <p class="form-hint">Adjusts detection sensitivity and safety thresholds automatically.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="language">Preferred Language</label>
+            <select id="language">
+              <option value="en" selected>English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="hi">हिन्दी</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div style="display: block; font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Avatar</div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('🧑')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">🧑</button>
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('👧')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">👧</button>
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('👦')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">👦</button>
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('🧒')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">🧒</button>
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('🦸')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">🦸</button>
+              <button class="neu-btn avatar-pick" onclick="selectAvatar('🛡️')" style="font-size:28px; width:52px; height:52px; padding:0; border-radius:50%;">🛡️</button>
+            </div>
+          </div>
+
+          <button class="neu-btn neu-btn-primary" id="saveProfileBtn" style="width: 100%; margin-top: 8px;">Save Profile</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="neu-card" style="padding: 24px;">
+          <h3 style="margin-bottom: 16px;">Quick Actions</h3>
+          <a href="dashboard.html" class="neu-card-sm quick-action" style="text-decoration:none; color: inherit;">
+            <span class="quick-action-icon">📊</span>
+            <div class="quick-action-text">
+              <h4>View Dashboard</h4>
+              <p>See your latest monitoring overview</p>
+            </div>
+          </a>
+          <a href="counselor.html" class="neu-card-sm quick-action" style="text-decoration:none; color: inherit;">
+            <span class="quick-action-icon">🤖</span>
+            <div class="quick-action-text">
+              <h4>Talk to Counselor</h4>
+              <p>Get trauma-informed support</p>
+            </div>
+          </a>
+          <a href="risk-insight.html" class="neu-card-sm quick-action" style="text-decoration:none; color: inherit;">
+            <span class="quick-action-icon">🔍</span>
+            <div class="quick-action-text">
+              <h4>Risk Insight</h4>
+              <p>Deep-dive into detected patterns</p>
+            </div>
+          </a>
+          <a href="settings.html" class="neu-card-sm quick-action" style="text-decoration:none; color: inherit;">
+            <span class="quick-action-icon">⚙️</span>
+            <div class="quick-action-text">
+              <h4>Settings & Privacy</h4>
+              <p>Manage detection and data preferences</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Helplines -->
+        <div class="neu-card" style="padding: 24px; border-left: 4px solid var(--safe);">
+          <h3 style="margin-bottom: 12px;">📞 Emergency Resources</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+            If you or someone you know is in immediate danger, please contact:
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: var(--bg-secondary); border-radius: 8px;">
+              <span style="font-weight: 600;">Childline India</span>
+              <span style="color: var(--brand-dark); font-weight: 700;">1098</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: var(--bg-secondary); border-radius: 8px;">
+              <span style="font-weight: 600;">iCall (TISS)</span>
+              <span style="color: var(--brand-dark); font-weight: 700;">9152987821</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 10px 14px; background: var(--bg-secondary); border-radius: 8px;">
+              <span style="font-weight: 600;">Cyber Crime Helpline</span>
+              <span style="color: var(--brand-dark); font-weight: 700;">1930</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip mt-32">
+      <span class="lock-icon">🔒</span>
+      <span>Profile data stored locally — never uploaded</span>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000';
+    let selectedAvatar = '🧑';
+
+    function selectAvatar(emoji) {
+      selectedAvatar = emoji;
+      document.getElementById('profileAvatar').textContent = emoji;
+      // Highlight selected
+      document.querySelectorAll('.avatar-pick').forEach(btn => {
+        btn.style.boxShadow = btn.textContent.trim() === emoji ? 'var(--shadow-pressed-sm)' : '';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load saved profile
+      const profile = JSON.parse(localStorage.getItem('safetalk_profile') || '{}');
+      if (profile.displayName) {
+        document.getElementById('displayName').value = profile.displayName;
+        document.getElementById('displayNamePreview').textContent = profile.displayName;
+      }
+      if (profile.ageGroup) document.getElementById('ageGroup').value = profile.ageGroup;
+      if (profile.language) document.getElementById('language').value = profile.language;
+      if (profile.avatar) {
+        selectedAvatar = profile.avatar;
+        document.getElementById('profileAvatar').textContent = profile.avatar;
+      }
+
+      // Load stats from API
+      try {
+        const resp = await fetch(`${API_BASE}/api/status`);
+        if (resp.ok) {
+          const data = await resp.json();
+          const m = data.metrics || {};
+          document.getElementById('profileStatMessages').textContent = m.total_messages_analyzed || 0;
+          document.getElementById('profileStatAlerts').textContent = m.risks_flagged || 0;
+          document.getElementById('profileStatSessions').textContent = m.counselor_sessions || 0;
+
+          // Compute safety score: higher is better
+          const total = m.total_messages_analyzed || 1;
+          const flagged = m.risks_flagged || 0;
+          const safetyPct = Math.round(Math.max(0, (1 - flagged / total) * 100));
+          document.getElementById('profileStatSafeScore').textContent = safetyPct;
+          document.getElementById('safetyScoreNumber').textContent = safetyPct;
+
+          // Update ring
+          const circumference = 2 * Math.PI * 54;
+          const ring = document.getElementById('safetyRingFill');
+          ring.style.strokeDashoffset = circumference * (1 - safetyPct / 100);
+          ring.style.stroke = safetyPct >= 80 ? 'var(--safe)' : safetyPct >= 50 ? 'var(--warn)' : 'var(--danger)';
+        }
+      } catch(e) {
+        console.log('Backend not reachable for stats');
+      }
+
+      // Live-update display name preview
+      document.getElementById('displayName').addEventListener('input', (e) => {
+        document.getElementById('displayNamePreview').textContent = e.target.value || 'SafeTalk User';
+      });
+
+      // Save profile
+      document.getElementById('saveProfileBtn').addEventListener('click', () => {
+        const profileData = {
+          displayName: document.getElementById('displayName').value.trim() || 'SafeTalk User',
+          ageGroup: document.getElementById('ageGroup').value,
+          language: document.getElementById('language').value,
+          avatar: selectedAvatar,
+        };
+
+        localStorage.setItem('safetalk_profile', JSON.stringify(profileData));
+
+        // Auto-set child-safe mode for under-16
+        if (['under-13', '13-15'].includes(profileData.ageGroup)) {
+          const settings = JSON.parse(localStorage.getItem('safetalk_settings') || '{}');
+          settings.childSafeMode = true;
+          settings.sensitivityMode = 'sensitive';
+          settings.sensitivityLevel = 3;
+          localStorage.setItem('safetalk_settings', JSON.stringify(settings));
+        }
+
+        // Feedback
+        const btn = document.getElementById('saveProfileBtn');
+        const original = btn.textContent;
+        btn.textContent = '✓ Profile Saved!';
+        btn.style.background = 'var(--safe)';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    });
+  </script>
+
+<script src="nav-bell.js"></script>
+</body>
+</html>

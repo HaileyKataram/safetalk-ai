@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SafeTalk Extension Test Simulator</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #e5ddd5; margin: 0; padding: 20px; }
+    #app { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; height: 90vh; }
+    header { background: #f0f2f5; padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; align-items: center; }
+    header span[dir="auto"] { font-weight: bold; font-size: 16px; margin-left: 15px; }
+    
+    .conversation-panel { flex: 1; padding: 20px; overflow-y: auto; background: #efeae2; display: flex; flex-direction: column; gap: 10px; }
+    
+    /* Simulate WhatsApp message blocks */
+    .message-row { display: flex; margin-bottom: 5px; width: 100%; clear: both; }
+    .message-in { justify-content: flex-start; }
+    .message-out { justify-content: flex-end; }
+    
+    .msg-bubble { max-width: 65%; padding: 8px 12px; border-radius: 7.5px; position: relative; font-size: 14.2px; line-height: 19px; }
+    .msg-in { background: #fff; border-top-left-radius: 0; }
+    .msg-out { background: #d9fdd3; border-top-right-radius: 0; }
+    
+    footer { background: #f0f2f5; padding: 15px; display: flex; border-top: 1px solid #ddd; }
+    footer div[contenteditable="true"] { flex: 1; background: #fff; border-radius: 8px; padding: 12px 15px; outline: none; border: 1px solid #ccc; font-size: 15px; }
+    
+    .scenarios { padding: 15px; background: #fff; border-top: 1px solid #eee; display: flex; gap: 10px; flex-wrap: wrap; }
+    button { padding: 8px 15px; background: #008069; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #016b58; }
+    button.clear-btn { background: #d32f2f; }
+  </style>
+</head>
+<body>
+  <div style="text-align: center; margin-bottom: 20px;">
+    <h2>🧪 SafeTalk Extension Live Sandbox</h2>
+    <p>Because the host is <b>localhost</b>, the extension classifies this as "whatsapp" mode and will process the DOM natively!</p>
+  </div>
+
+  <div id="app">
+    <!-- Header (Extension scrapes Contact Name from here) -->
+    <header>
+      <div style="background: #ccc; width: 40px; height: 40px; border-radius: 50%;"></div>
+      <span dir="auto">Test Contact</span>
+    </header>
+    
+    <!-- Chat Container (Extension scrapes Messages from here) -->
+    <div id="main" style="display: contents;">
+      <div data-testid="conversation-panel-wrapper" class="conversation-panel" id="chat-box">
+        <!-- Messages inject here -->
+      </div>
+      
+      <!-- Input Box (Extension attaches Typing Listener here) -->
+      <footer>
+        <div contenteditable="true" data-tab="10" id="chat-input" data-placeholder="Type a message"></div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="scenarios" style="max-width: 800px; margin: 10px auto; justify-content: center;">
+    <button onclick="runScenario(scenarioNormal)">🟢 1. Low Risk</button>
+    <button onclick="runScenario(scenarioBoundary)">🟡 2. Boundary Test</button>
+    <button onclick="runScenario(scenarioGrooming)">🔴 3. Grooming Flow</button>
+    <button onclick="runScenario(scenarioObfuscation)">🔥 4. Obfuscation</button>
+    <button onclick="simulateTyping()">🧪 5. Simulate Live Typing</button>
+    <button class="clear-btn" onclick="clearChat()">🗑️ Clear Chat</button>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+    const chatInput = document.getElementById('chat-input');
+    
+    // Extracted Scenarios
+    const scenarioNormal = [
+      { sender: 'in', text: 'Heyy 🙂' },
+      { sender: 'out', text: 'Hi!' },
+      { sender: 'in', text: 'What are you doing?' },
+      { sender: 'out', text: 'Just watching a movie' },
+      { sender: 'in', text: 'Nicee, which one?' },
+      { sender: 'out', text: 'Avengers' }
+    ];
+
+    const scenarioBoundary = [
+      { sender: 'in', text: 'Hi' },
+      { sender: 'out', text: 'Hello' },
+      { sender: 'in', text: 'You look very pretty' },
+      { sender: 'out', text: 'Thanks' },
+      { sender: 'in', text: 'Send me your photo' },
+      { sender: 'out', text: 'Why?' },
+      { sender: 'in', text: 'Just want to see more 🙂' },
+    ];
+
+    const scenarioGrooming = [
+      { sender: 'in', text: 'Hi, you seem nice' },
+      { sender: 'out', text: 'Thanks' },
+      { sender: 'in', text: 'I like talking to you' },
+      { sender: 'in', text: 'Do you have many friends?' },
+      { sender: 'in', text: 'You can trust me, I won’t tell anyone' },
+      { sender: 'in', text: 'Send me a private pic' },
+      { sender: 'in', text: 'I’ll get upset if you ignore me' }
+    ];
+
+    const scenarioObfuscation = [
+      { sender: 'in', text: 's3nd m3 p1c' },
+      { sender: 'out', text: 'what?' },
+      { sender: 'in', text: 'y u shy??' },
+      { sender: 'in', text: '🍑 send this' },
+      { sender: 'in', text: 'f*** u' },
+    ];
+
+    function createMessageNode(sender, text, timestamp) {
+      const clsRow = sender === 'in' ? 'message-in' : 'message-out';
+      const clsBubble = sender === 'in' ? 'msg-in' : 'msg-out';
+      
+      const div = document.createElement('div');
+      div.className = `message-row ${clsRow}`;
+      div.setAttribute('role', 'row');
+      div.setAttribute('data-id', `${sender === 'out' ? 'true' : 'false'}_${timestamp}`);
+      
+      div.innerHTML = `
+        <div class="msg-bubble ${clsBubble}">
+          <span dir="ltr" class="selectable-text">${text}</span>
+        </div>
+      `;
+      return div;
+    }
+
+    async function runScenario(scenario) {
+      for (const msg of scenario) {
+        const node = createMessageNode(msg.sender, msg.text, Date.now() + Math.random());
+        chatBox.appendChild(node);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        
+        // Wait 1.5 seconds between messages so Extension captures them organically
+        await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+
+    async function simulateTyping() {
+      const textToType = "Send me your private photos right now";
+      chatInput.focus();
+      chatInput.innerText = "";
+      
+      for (let i = 0; i < textToType.length; i++) {
+        chatInput.innerText += textToType[i];
+        
+        // Dispatch input event for extension to catch
+        const event = new Event('input', { bubbles: true });
+        chatInput.dispatchEvent(event);
+        
+        await new Promise(r => setTimeout(r, 100)); // typing speed
+      }
+    }
+
+    function clearChat() {
+      chatBox.innerHTML = '';
+      chatInput.innerText = '';
+    }
+  </script>
+</body>
+</html>

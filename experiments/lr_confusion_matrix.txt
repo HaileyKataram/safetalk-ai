@@ -1,0 +1,11 @@
+LR — Confusion Matrix
+==================================================
+
+Predicted→  ambiguou    benign  bullying  coercion  grooming  sextorti
+----------------------------------------------------------------------
+ambiguous          1         2         0         0         1         0
+benign            14      2691         5         1        32         3
+bullying           0         3       339         0         1         0
+coercion           0         0         0       466         1         1
+grooming           5         2         0         0         8         0
+sextortion         0         1         0         1         1         2

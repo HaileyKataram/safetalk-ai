@@ -1,0 +1,90 @@
+{
+  "training_timestamp": "2026-04-11T01:07:53.849976",
+  "training_duration_seconds": 2306.4,
+  "dataset_info": {
+    "total_samples": 35801,
+    "train_size": 28639,
+    "val_size": 3581,
+    "test_size": 3581,
+    "label_distribution": {
+      "benign": 21959,
+      "coercion": 3744,
+      "bullying": 2745,
+      "grooming": 115,
+      "sextortion": 41,
+      "ambiguous": 35
+    },
+    "labels": [
+      "benign",
+      "bullying",
+      "grooming",
+      "coercion",
+      "sextortion",
+      "ambiguous"
+    ]
+  },
+  "best_model": "lstm",
+  "best_macro_f1": 0.5811,
+  "model_comparison": [
+    {
+      "model": "lstm",
+      "accuracy": 0.9835,
+      "weighted_f1": 0.9854,
+      "macro_f1": 0.5811,
+      "macro_recall": 0.6394
+    }
+  ],
+  "models": {
+    "lstm": {
+      "accuracy": 0.9835,
+      "weighted_f1": 0.9854,
+      "macro_f1": 0.5811,
+      "weighted_precision": 0.9881,
+      "weighted_recall": 0.9835,
+      "per_class": {
+        "ambiguous": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "benign": {
+          "precision": 0.9956,
+          "recall": 0.9854,
+          "f1": 0.9905,
+          "support": 2746
+        },
+        "bullying": {
+          "precision": 0.9826,
+          "recall": 0.9883,
+          "f1": 0.9855,
+          "support": 343
+        },
+        "coercion": {
+          "precision": 0.9894,
+          "recall": 0.9957,
+          "f1": 0.9925,
+          "support": 468
+        },
+        "grooming": {
+          "precision": 0.2703,
+          "recall": 0.6667,
+          "f1": 0.3846,
+          "support": 15
+        },
+        "sextortion": {
+          "precision": 0.1,
+          "recall": 0.2,
+          "f1": 0.1333,
+          "support": 5
+        }
+      }
+    }
+  },
+  "prd_targets": {
+    "precision_high": 0.85,
+    "recall": 0.8,
+    "f1_overall": 0.82,
+    "false_positive_rate": 0.1
+  }
+}
